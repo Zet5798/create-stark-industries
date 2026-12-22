@@ -4,7 +4,8 @@
 - **Mod ID:** `ironman` (**Create: Stark Industries**)
 - **Base Package:** `com.stark.ironman`
 - **Target Stack:** Minecraft `1.21.1` | NeoForge `21.1.219` (ModDevGradle `2.0.148`) | Java `21` | Parchment `2024.11.17`
-- **Optional Integrations:** Create `6.0.11` / Ponder `1.0.92` / Flywheel `1.0.7`, JEI `19.27.0.340`, CGS (`compileOnly` by default; Create runtime enabled via `-Penable_create_runtime=true`)
+- **Required Integrations:** Create `6.0.11` / Ponder `1.0.92` / Flywheel `1.0.7`, Create: Dreams n' Desires (`dndesires` `2.3a-BETA`, `[2.0.0,)`)
+- **Optional Integrations:** JEI `19.27.0.340`, Curios `9.5.1+1.21.1`, CGS (`cgs`)
 
 ## Core Coding Invariants
 - **Modern 1.21.1 APIs only:** Use `DeferredRegister` (`DeferredRegister.Blocks`, `DeferredRegister.Items`, `DeferredRegister.DataComponents`, `DeferredRegister.create(...)`) and `DeferredHolder` / `DeferredBlock` / `DeferredItem`. Never use legacy 1.20 `RegistryObject` or `ItemStack#getOrCreateTag()`.
@@ -25,4 +26,14 @@
 - **Reviewer (`mc-audit` skill):** Runs the 3-pass adversarial audit (Sidedness & Optional-Compat Isolation, Tick-Loop & Persistence, Mixin/Config/Asset Integrity) on all changed files before finalizing.
 - **Tester / Verifier (`mc-verify` skill / `@verifier`):** Runs the deterministic 4-tier Gradle ladder (`compileJava`, optional `runData`, JUnit `test`, and `runGameTestServer` both standalone and with `-Penable_create_runtime=true`).
 - **Single Gradle Owner & Clean Output:** Never run concurrent `./gradlew` processes. In `/swarm` runs, only `@verifier` invokes `./gradlew`. Always pass `--console=plain --offline` (unless intentionally refreshing remote dependencies).
-- **Change Tracking Note:** This workspace may not have `.git` initialized; track created/modified files explicitly per task (or run `git diff` when `.git` exists) so `mc-audit` checks every changed file.
+- **Change Tracking Note:** Track created/modified files explicitly per task and run `git diff` when reviewing changes so `mc-audit` checks every changed file.
+
+## Release, Changelog & Repository Policy
+- **Repository:** `https://github.com/Zet5798/create-stark-industries` (default branch `main`).
+- **For every completed change shipped to the repo:**
+  1. **Bump `mod_version`** in `gradle.properties` using SemVer (`1.0.x` for fixes/tweaks, `1.x.0` for new features/content, `x.0.0` for breaking changes) and update version references in `README.md` if cited.
+  2. **Update `CHANGELOG.md`** with a new dated section at the top (`## [x.y.z] - YYYY-MM-DD`) listing `Added` / `Changed` / `Fixed` details.
+  3. **Commit & push to `main`** (if plain `git push` prompts for local credentials, push through the connected GitHub plugin / `gh api` instead of running `gh auth setup-git`).
+  4. **Create a matching tag `v<mod_version>`** on GitHub so `.github/workflows/build.yml` builds, tests, verifies the deterministic JAR, and publishes `ironman-<mod_version>.jar` + `.sha256` to GitHub Releases.
+  5. **Verify the GitHub Actions run** completes with `success` before finishing.
+- **Note on tests:** Both `create` and `dndesires` are required in `neoforge.mods.toml` and loaded via `localRuntime` (extended into `testRuntimeClasspath`). Offline local Gradle runs require both JARs cached first.
