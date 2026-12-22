@@ -1,6 +1,6 @@
 # Create: Stark Industries
 
-**Build, automate, power, and pilot eight generations of Iron Man armor in Minecraft 1.21.1 NeoForge — designed both for Create 6.0.x factories and standalone tech worlds.**
+**Build, automate, power, and pilot eight generations of Iron Man armor in Minecraft 1.21.1 NeoForge — built for Create 6.0.x and Create: Dreams n' Desires.**
 
 ## Suit Progression (8 Generations)
 
@@ -30,8 +30,10 @@ When **Create `6.0.0+`** is installed:
 |---|---|---|---|
 | **Minecraft** | Required | `1.21.1` | Base game |
 | **NeoForge** | Required | `[21.1.0,)` | Mod loader |
-| **Create** | Optional | `[6.0.0,)` | Kinetic Dynamo, Stark machines, encased shafts/pipes/cogs, Ponder scenes, and Create automation recipes |
+| **Create** | Required | `[6.0.0,)` | Kinetic Dynamo, Stark machines, encased shafts/pipes/cogs, Ponder scenes, and Create automation recipes |
+| **Create: Dreams n' Desires (`dndesires`)** | Required | `[2.0.0,)` | Adds hydraulic compacting recipes for Titanium, Tungsten, and Energy Crystals |
 | **Just Enough Items (JEI)** | Optional (Client) | `[19.0.0,)` | Shows Suit Assembly Station, Armor Customization, Reactor Upgrade, and Arc Reactor Synthesis categories |
+| **Curios API (`curios`)** | Optional | `[9.0.0,)` | Allows equipping the Suit Remote and Mark V Briefcase in `belt`, `charm`, or `back` slots |
 | **Create: Gunsmithing (`cgs`)** | Optional | Any compatible `1.21.1` build | When loaded, War Machine & Hulkbuster minigun/missile launchers consume CGS Gatling rounds and Rockets (otherwise runs purely on FE) |
 
 ## Quick Controls Reference

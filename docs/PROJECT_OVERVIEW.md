@@ -1,6 +1,6 @@
 # Project Overview — Create: Stark Industries
 
-**Create: Stark Industries** (`ironman`) is a **Minecraft 1.21.1 / NeoForge** technological powered exoskeleton mod designed to play seamlessly either **standalone** (Forge Energy + custom workstations) or integrated into **Create 6.0.x** tech modpacks (with optional **JEI** and **Create: Gunsmithing (`cgs`)** bridges).
+**Create: Stark Industries** (`ironman`) is a **Minecraft 1.21.1 / NeoForge** technological powered exoskeleton mod requiring **Create 6.0.x** and **Create: Dreams n' Desires (`dndesires`)**, with optional **JEI**, **Curios API (`curios`)**, and **Create: Gunsmithing (`cgs`)** bridges.
 
 ## Project Identity & Runtime Environment
 
@@ -12,9 +12,11 @@
 | License | `MIT` | [LICENSE](../LICENSE) |
 | Minecraft / NeoForge | `1.21.1` / `[21.1.0,)` (built on `21.1.219`) | [gradle.properties](../gradle.properties), [neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) |
 | Java / Mappings | Java `21` / Parchment `1.21.1-2024.11.17` | [build.gradle](../build.gradle), [gradle.properties](../gradle.properties) |
-| Optional Create | `[6.0.0,)` (tested on `6.0.11-346`, Flywheel `1.0.7`, Ponder `1.0.92`) | [gradle.properties](../gradle.properties), [neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) |
+| Required Create | `[6.0.0,)` (tested on `6.0.11-346`, Flywheel `1.0.7`, Ponder `1.0.92`) | [gradle.properties](../gradle.properties), [neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) |
+| Required DnDesires | `[2.0.0,)` (`dndesires`, hydraulic compacting recipes) | [neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) |
 | Optional JEI | `[19.0.0,)` client-side (`19.27.0.340` API) | [gradle.properties](../gradle.properties), [neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) |
-| Optional CGS | `cgs` (runtime bridge via `ModList.get().isLoaded("cgs")`) | [CgsAmmoHelper.java](../src/main/java/com/stark/ironman/suit/heavy/CgsAmmoHelper.java) |
+| Optional Curios | `[9.0.0,)` (`9.5.1+1.21.1` API) | [gradle.properties](../gradle.properties), [neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) |
+| Optional CGS | `cgs` (runtime bridge via `ModList.get().isLoaded("cgs")`) | [CgsAmmoHelper.java](../src/main/java/com/stark/ironman/suit/heavy/CgsAmmoHelper.java), [neoforge.mods.toml](../src/main/templates/META-INF/neoforge.mods.toml) |
 
 ## Repository & Package Architecture
 

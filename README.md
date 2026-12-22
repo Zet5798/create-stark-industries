@@ -1,6 +1,6 @@
 # Create: Stark Industries (`ironman`)
 
-**Create: Stark Industries** (`mod_id`: `ironman`, version `1.0.0`) is a technological Iron Man powered armor mod for **Minecraft 1.21.1 NeoForge** with optional **Create 6.0.x**, **JEI**, and **Create: Gunsmithing (`cgs`)** integration.
+**Create: Stark Industries** (`mod_id`: `ironman`, version `1.0.0`) is a technological Iron Man powered armor mod for **Minecraft 1.21.1 NeoForge** requiring **Create 6.0.x** and **Create: Dreams n' Desires**, with optional **JEI**, **Curios API**, and **Create: Gunsmithing (`cgs`)** integration.
 
 ## Features
 
@@ -44,9 +44,11 @@
   - Minecraft `1.21.1`
   - NeoForge `[21.1.0,)` (developed on `21.1.219`)
   - Java `21`
-- **Optional:**
   - Create `[6.0.0,)` (`create`, tested against `6.0.11-346`, with Flywheel `1.0.7` & Ponder `1.0.92`)
+  - Create: Dreams n' Desires `[2.0.0,)` (`dndesires`, enables hydraulic compacting recipes for Titanium, Tungsten, and Energy Crystals)
+- **Optional:**
   - Just Enough Items `[19.0.0,)` (`jei`, client-side recipe & info categories)
+  - Curios API `[9.0.0,)` (`curios`, built against `9.5.1+1.21.1`; `belt`/`charm`/`back` slots for Suit Remote & Mark V Briefcase)
   - Create: Gunsmithing (`cgs`, optional physical Gatling rounds & Rockets for War Machine / Hulkbuster; falls back to FE cleanly when absent)
 
 ## License

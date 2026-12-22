@@ -11,9 +11,9 @@ description='''
 A technological powered exoskeleton mod for Minecraft 1.21.1 NeoForge featuring eight
 Iron Man suit generations (Mark I Prototype through Mark L Nanotech, War Machine, and
 Veronica Hulkbuster), Arc Reactor power generation, thruster flight, Combat Mode arms &
-shields, animated 3D armor & hinged visors, HUD targeting, optional Create 6.0.x machinery,
-automation recipes & Ponder scenes, optional JEI support, optional CGS ammo integration,
-and optional Curios accessory slot support.
+shields, animated 3D armor & hinged visors, HUD targeting, Create 6.0.x machinery,
+Create: Dreams n' Desires hydraulic compacting recipes, automation recipes & Ponder scenes,
+optional JEI support, optional CGS ammo integration, and optional Curios accessory slot support.
 '''
 
 [[dependencies.${mod_id}]]
@@ -32,8 +32,15 @@ and optional Curios accessory slot support.
 
 [[dependencies.${mod_id}]]
     modId="create"
-    type="optional"
+    type="required"
     versionRange="[6.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="dndesires"
+    type="required"
+    versionRange="[2.0.0,)"
     ordering="AFTER"
     side="BOTH"
 
@@ -48,5 +55,12 @@ and optional Curios accessory slot support.
     modId="curios"
     type="optional"
     versionRange="[9.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="cgs"
+    type="optional"
+    versionRange="[0,)"
     ordering="AFTER"
     side="BOTH"

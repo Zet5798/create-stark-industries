@@ -40,6 +40,13 @@ repositories {
         name = 'Curios Maven'
         url = 'https://maven.theillusivec4.top/'
     }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
 }
 
 base {
@@ -104,7 +111,7 @@ configurations {
 }
 
 dependencies {
-    // Optional Create 6.0.x integration (compile-time access without forcing Create at runtime)
+    // Required Create 6.0.x + Create: Dreams n' Desires integration
     compileOnly("com.simibubi.create:create-${minecraft_version}:${create_version}") {
         transitive = false
     }
@@ -112,8 +119,9 @@ dependencies {
     compileOnly "dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}"
     compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
 
-    if (project.findProperty('enable_create_runtime')?.toString()?.toBoolean()) {
-        localRuntime "com.simibubi.create:create-${minecraft_version}:${create_version}"
+    localRuntime "com.simibubi.create:create-${minecraft_version}:${create_version}"
+    localRuntime("maven.modrinth:create-dreams-and-desires:${dndesires_version}") {
+        transitive = false
     }
 
     // Optional JEI integration (compile-time API only without forcing JEI at runtime)

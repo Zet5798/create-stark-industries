@@ -43,11 +43,8 @@ jobs:
           test "$HASH_1" = "$HASH_2"
           sha256sum "$JAR_FILE" > "${JAR_FILE}.sha256"
 
-      - name: GameTests (Standalone NeoForge)
+      - name: GameTests (Create 6.0.11 + DnDesires Runtime)
         run: ./gradlew runGameTestServer --console=plain
-
-      - name: GameTests (Create 6.0.11 Runtime)
-        run: ./gradlew runGameTestServer -Penable_create_runtime=true --console=plain
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
