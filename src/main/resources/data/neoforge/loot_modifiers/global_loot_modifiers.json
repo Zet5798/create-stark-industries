@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "entries": [
+    "ironman:discovery_early",
+    "ironman:discovery_temple",
+    "ironman:discovery_maritime",
+    "ironman:discovery_nether",
+    "ironman:discovery_apex"
+  ]
+}

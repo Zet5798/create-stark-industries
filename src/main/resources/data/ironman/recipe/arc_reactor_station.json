@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "ironman:precision_gear"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "C": {
+      "item": "ironman:arc_reactor_component"
+    },
+    "T": {
+      "item": "ironman:titanium_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "BGB",
+    "MCM",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:arc_reactor_station"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

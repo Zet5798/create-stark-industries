@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:charging_station",
+    "ironman:armor_station",
+    "ironman:arc_reactor_station",
+    "ironman:suit_assembly_station",
+    "ironman:energy_storage_block",
+    "ironman:holo_table",
+    {
+      "id": "ironman:kinetic_dynamo",
+      "required": false
+    }
+  ]
+}

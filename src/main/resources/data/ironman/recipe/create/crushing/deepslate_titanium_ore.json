@@ -1,0 +1,29 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "ironman:deepslate_titanium_ore"
+    }
+  ],
+  "processing_time": 320,
+  "results": [
+    {
+      "count": 2,
+      "id": "ironman:raw_titanium"
+    },
+    {
+      "chance": 0.5,
+      "id": "ironman:raw_titanium"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

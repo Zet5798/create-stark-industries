@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " E ",
+    "TPT",
+    "CMC"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "T": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "P": {
+      "item": "ironman:targeting_processor"
+    },
+    "C": {
+      "item": "ironman:energy_crystal"
+    },
+    "M": {
+      "item": "ironman:magnetic_stabilizer"
+    }
+  },
+  "result": {
+    "id": "ironman:suit_remote",
+    "count": 1
+  }
+}

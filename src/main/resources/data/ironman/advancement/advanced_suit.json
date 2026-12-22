@@ -1,0 +1,30 @@
+{
+  "parent": "ironman:mark_iii",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "ironman:advanced_chestplate"
+    },
+    "title": {
+      "translate": "advancement.ironman.advanced_suit.title"
+    },
+    "description": {
+      "translate": "advancement.ironman.advanced_suit.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "crafted_advanced_suit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ironman:advanced_chestplate"
+          }
+        ]
+      }
+    }
+  }
+}

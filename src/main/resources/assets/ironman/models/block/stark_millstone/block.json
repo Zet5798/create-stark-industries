@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/millstone/block",
+  "textures": {
+    "0": "ironman:block/gold_titanium_casing_opening",
+    "5": "ironman:block/stark_millstone",
+    "particle": "ironman:block/stark_millstone",
+    "4": "ironman:block/stark_crushing_wheel_plates"
+  }
+}

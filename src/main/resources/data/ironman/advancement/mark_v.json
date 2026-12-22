@@ -1,0 +1,30 @@
+{
+  "parent": "ironman:mark_ii",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "ironman:mark_v_chestplate"
+    },
+    "title": {
+      "translate": "advancement.ironman.mark_v.title"
+    },
+    "description": {
+      "translate": "advancement.ironman.mark_v.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "crafted_mark_v": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ironman:mark_v_chestplate"
+          }
+        ]
+      }
+    }
+  }
+}

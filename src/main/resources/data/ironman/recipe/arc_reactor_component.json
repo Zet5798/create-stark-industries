@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "ironman:titanium_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "CGC",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:arc_reactor_component"
+  }
+}

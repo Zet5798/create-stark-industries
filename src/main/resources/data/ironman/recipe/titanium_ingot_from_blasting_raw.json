@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.9,
+  "ingredient": {
+    "item": "ironman:raw_titanium"
+  },
+  "result": {
+    "id": "ironman:titanium_ingot"
+  }
+}

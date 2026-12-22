@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    },
+    "S": {
+      "item": "ironman:heavy_alloy_ingot"
+    },
+    "B": {
+      "item": "ironman:advanced_chestplate"
+    },
+    "C": {
+      "item": "ironman:hydraulic_actuator"
+    },
+    "T": {
+      "item": "ironman:reinforced_joint"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " PSP ",
+    "PBMTP",
+    "PTCTP",
+    " PSP "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:hulkbuster_chestplate"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

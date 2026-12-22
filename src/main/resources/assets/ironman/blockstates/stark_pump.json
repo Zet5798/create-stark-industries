@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "ironman:block/stark_pump/block",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "ironman:block/stark_pump/block",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ironman:block/stark_pump/block",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "ironman:block/stark_pump/block",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "ironman:block/stark_pump/block"
+    },
+    "facing=west": {
+      "model": "ironman:block/stark_pump/block",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

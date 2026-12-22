@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "ironman:block/machine_brass",
+    "front": "ironman:block/energy_storage_front_1",
+    "side": "ironman:block/energy_storage_side"
+  }
+}

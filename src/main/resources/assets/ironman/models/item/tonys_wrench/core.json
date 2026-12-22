@@ -1,0 +1,495 @@
+{
+  "credit": "Tony's Wrench Rotating Arc Reactor Core",
+  "textures": {
+    "core": "ironman:item/tonys_wrench_core",
+    "particle": "ironman:item/tonys_wrench_core"
+  },
+  "elements": [
+    {
+      "name": "arc_reactor_oct_a",
+      "from": [
+        7.35,
+        7.08,
+        6.35
+      ],
+      "to": [
+        10.65,
+        7.92,
+        9.65
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          9,
+          7.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "arc_reactor_oct_b",
+      "from": [
+        7.35,
+        7.07,
+        6.35
+      ],
+      "to": [
+        10.65,
+        7.93,
+        9.65
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          9,
+          7.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            8,
+            0,
+            16,
+            4
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ],
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "arc_plasma_inner_a",
+      "from": [
+        8.05,
+        6.99,
+        7.05
+      ],
+      "to": [
+        9.95,
+        8.01,
+        8.95
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          9,
+          7.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ],
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "arc_plasma_inner_b",
+      "from": [
+        8.05,
+        6.98,
+        7.05
+      ],
+      "to": [
+        9.95,
+        8.02,
+        8.95
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 67.5,
+        "axis": "y",
+        "origin": [
+          9,
+          7.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            8,
+            4,
+            16,
+            8
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            7,
+            7
+          ],
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "arc_coil_ns",
+      "from": [
+        8.78,
+        7.14,
+        6.18
+      ],
+      "to": [
+        9.22,
+        7.86,
+        9.82
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          9,
+          7.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "name": "arc_coil_ew",
+      "from": [
+        7.18,
+        7.15,
+        7.78
+      ],
+      "to": [
+        10.82,
+        7.85,
+        8.22
+      ],
+      "neoforge_data": {
+        "calculate_normals": true
+      },
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          9,
+          7.5,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            0,
+            9,
+            16,
+            15
+          ],
+          "texture": "#core"
+        }
+      }
+    }
+  ]
+}

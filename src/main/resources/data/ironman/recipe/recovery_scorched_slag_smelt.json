@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.4,
+  "ingredient": {
+    "item": "ironman:scorched_slag"
+  },
+  "result": {
+    "count": 4,
+    "id": "ironman:titanium_nugget"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:prototype_helmet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:mark_ii_helmet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:prototype_helmet"
+        },
+        {
+          "item": "ironman:armor_plating"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:prototype_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:prototype_helmet"
+        },
+        {
+          "item": "ironman:energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:prototype_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:prototype_helmet"
+        },
+        {
+          "item": "ironman:advanced_circuitry"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:prototype_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:prototype_helmet"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:prototype_helmet"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:prototype_helmet"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

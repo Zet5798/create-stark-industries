@@ -1,0 +1,89 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:arc_reactor_component"
+  },
+  "loops": 3,
+  "results": [
+    {
+      "chance": 95.0,
+      "id": "ironman:arc_reactor"
+    },
+    {
+      "chance": 5.0,
+      "id": "ironman:scorched_slag"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:incomplete_arc_reactor"
+        },
+        {
+          "item": "ironman:microprocessor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:incomplete_arc_reactor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:incomplete_arc_reactor"
+        },
+        {
+          "item": "ironman:energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:incomplete_arc_reactor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:incomplete_arc_reactor"
+        },
+        {
+          "item": "create:electron_tube"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:incomplete_arc_reactor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:incomplete_arc_reactor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:incomplete_arc_reactor"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:incomplete_arc_reactor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

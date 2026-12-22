@@ -1,0 +1,27 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "hulkbuster",
+  "slot": "chestplate",
+  "base": [
+    {
+      "item": "ironman:advanced_chestplate"
+    },
+    {
+      "item": "ironman:war_machine_chestplate"
+    }
+  ],
+  "core": {
+    "item": "ironman:hydraulic_actuator"
+  },
+  "plating": {
+    "item": "ironman:heavy_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:reinforced_joint"
+  },
+  "blueprint": "ironman:blueprint_hulkbuster",
+  "result": "ironman:hulkbuster_chestplate",
+  "energy_cost": 18000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:damaged_processor"
+}

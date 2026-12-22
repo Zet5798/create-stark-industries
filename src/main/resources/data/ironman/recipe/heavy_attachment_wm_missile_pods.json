@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AGA",
+    "HPB",
+    " H "
+  ],
+  "key": {
+    "A": {
+      "item": "ironman:ammunition_system"
+    },
+    "B": {
+      "item": "ironman:ballistic_module"
+    },
+    "H": {
+      "item": "ironman:heavy_alloy_ingot"
+    },
+    "G": {
+      "item": "minecraft:tnt"
+    },
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    }
+  },
+  "result": {
+    "id": "ironman:heavy_attachment_wm_missile_pods",
+    "count": 1
+  }
+}

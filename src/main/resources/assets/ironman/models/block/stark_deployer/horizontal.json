@@ -1,0 +1,13 @@
+{
+  "parent": "create:block/deployer/horizontal",
+  "textures": {
+    "5": "ironman:block/stark_casing_piston",
+    "6": "ironman:block/stark_piston_bottom",
+    "7": "ironman:block/stark_piston_inner",
+    "particle": "ironman:block/stark_gearbox_top",
+    "gearbox_top": "ironman:block/stark_gearbox_top",
+    "gearbox": "ironman:block/gold_titanium_casing_opening",
+    "andesite_casing_short": "ironman:block/stark_casing_short",
+    "10": "ironman:block/stark_casing_piston"
+  }
+}

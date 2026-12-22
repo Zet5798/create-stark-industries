@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "C": {
+      "item": "ironman:arc_reactor_component"
+    },
+    "T": {
+      "item": "ironman:titanium_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "ECE",
+    "BTB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:arc_reactor_station"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

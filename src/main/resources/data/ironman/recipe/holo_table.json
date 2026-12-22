@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "ironman:titanium_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "E": {
+      "item": "ironman:energy_crystal"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "B": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "GEG",
+    "BMB",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:holo_table"
+  }
+}

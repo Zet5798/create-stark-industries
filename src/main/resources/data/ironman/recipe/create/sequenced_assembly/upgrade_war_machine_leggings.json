@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:powered_leggings"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:war_machine_leggings"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:powered_leggings"
+        },
+        {
+          "item": "ironman:heavy_armor_plating"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_leggings"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:powered_leggings"
+        },
+        {
+          "item": "ironman:high_capacity_energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_leggings"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:powered_leggings"
+        },
+        {
+          "item": "ironman:ballistic_module"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_leggings"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:powered_leggings"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_leggings"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:powered_leggings"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

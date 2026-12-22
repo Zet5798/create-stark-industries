@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ironman:blueprint_advanced",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ironman:blueprint_war_machine",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ironman:cobalt_ingot",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 9
+        }
+      ]
+    }
+  ]
+}

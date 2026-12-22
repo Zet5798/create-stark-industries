@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:prototype_helmet",
+    "ironman:mark_ii_helmet",
+    "ironman:powered_helmet",
+    "ironman:mark_v_helmet",
+    "ironman:advanced_helmet",
+    "ironman:war_machine_helmet",
+    "ironman:hulkbuster_helmet",
+    "ironman:nanotech_helmet"
+  ]
+}

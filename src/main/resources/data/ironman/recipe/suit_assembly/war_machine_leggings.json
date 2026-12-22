@@ -1,0 +1,32 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "war_machine",
+  "slot": "leggings",
+  "base": [
+    {
+      "item": "ironman:powered_leggings"
+    },
+    {
+      "item": "ironman:advanced_leggings"
+    }
+  ],
+  "core": [
+    {
+      "item": "ironman:high_capacity_energy_cell"
+    },
+    {
+      "item": "ironman:ammunition_system"
+    }
+  ],
+  "plating": {
+    "item": "ironman:heavy_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:ballistic_module"
+  },
+  "blueprint": "ironman:blueprint_war_machine",
+  "result": "ironman:war_machine_leggings",
+  "energy_cost": 14000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:damaged_processor"
+}

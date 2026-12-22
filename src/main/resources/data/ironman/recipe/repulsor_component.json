@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "R": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "AGA",
+    "MCM",
+    "ARA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:repulsor_component"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

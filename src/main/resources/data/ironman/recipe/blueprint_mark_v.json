@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "F": {
+      "item": "ironman:folding_mechanism"
+    },
+    "E": {
+      "item": "ironman:compact_energy_cell"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "A": {
+      "item": "ironman:advanced_armor_plating"
+    }
+  },
+  "pattern": [
+    "PFP",
+    "ECE",
+    "PAP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:blueprint_mark_v"
+  }
+}

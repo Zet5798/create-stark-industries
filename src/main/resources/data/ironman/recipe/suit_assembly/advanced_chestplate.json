@@ -1,0 +1,27 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "advanced",
+  "slot": "chestplate",
+  "base": {
+    "item": "ironman:powered_chestplate"
+  },
+  "core": [
+    {
+      "item": "ironman:advanced_arc_reactor"
+    },
+    {
+      "item": "ironman:unibeam_core"
+    }
+  ],
+  "plating": {
+    "item": "ironman:advanced_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:targeting_processor"
+  },
+  "blueprint": "ironman:blueprint_advanced",
+  "result": "ironman:advanced_chestplate",
+  "energy_cost": 12000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:damaged_processor"
+}

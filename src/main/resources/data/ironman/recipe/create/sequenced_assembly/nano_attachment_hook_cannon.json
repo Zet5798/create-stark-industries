@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:molecular_processor"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:nano_attachment_hook_cannon"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        },
+        {
+          "item": "ironman:molecular_processor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        },
+        {
+          "item": "minecraft:chain"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        },
+        {
+          "item": "ironman:folding_mechanism"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:molecular_processor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

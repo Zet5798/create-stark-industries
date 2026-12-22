@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ironman:block/holo_table"
+    },
+    "facing=east": {
+      "model": "ironman:block/holo_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ironman:block/holo_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ironman:block/holo_table",
+      "y": 270
+    }
+  }
+}

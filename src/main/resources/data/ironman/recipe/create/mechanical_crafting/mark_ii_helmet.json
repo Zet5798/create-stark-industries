@@ -1,0 +1,39 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "ironman:armor_plating"
+    },
+    "S": {
+      "item": "ironman:titanium_ingot"
+    },
+    "B": {
+      "item": "ironman:prototype_helmet"
+    },
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "T": {
+      "item": "ironman:advanced_circuitry"
+    }
+  },
+  "pattern": [
+    " PSP ",
+    "PBCTP",
+    "PSCSP",
+    " PSP "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:mark_ii_helmet"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

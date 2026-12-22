@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "L": {
+      "item": "ironman:focusing_lens"
+    },
+    "G": {
+      "item": "ironman:precision_gear"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    }
+  },
+  "pattern": [
+    "RLR",
+    "GMG",
+    "RLR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:targeting_processor"
+  }
+}

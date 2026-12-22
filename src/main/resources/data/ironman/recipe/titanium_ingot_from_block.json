@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ironman:titanium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "ironman:titanium_ingot"
+  }
+}

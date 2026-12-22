@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GAG",
+    "HPH",
+    " J "
+  ],
+  "key": {
+    "A": {
+      "item": "ironman:ammunition_system"
+    },
+    "H": {
+      "item": "ironman:heavy_alloy_ingot"
+    },
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    },
+    "G": {
+      "item": "minecraft:tnt"
+    },
+    "J": {
+      "item": "ironman:reinforced_joint"
+    }
+  },
+  "result": {
+    "id": "ironman:heavy_attachment_hb_missile_pods",
+    "count": 1
+  }
+}

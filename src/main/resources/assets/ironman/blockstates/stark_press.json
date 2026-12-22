@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "ironman:block/stark_press/block",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "ironman:block/stark_press/block"
+    },
+    "facing=south": {
+      "model": "ironman:block/stark_press/block",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ironman:block/stark_press/block",
+      "y": 270
+    }
+  }
+}

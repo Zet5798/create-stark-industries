@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:copper_ingot"
+    },
+    "T": {
+      "item": "ironman:titanium_ingot"
+    },
+    "L": {
+      "item": "ironman:lithium_dust"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "C": {
+      "item": "ironman:precision_gear"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "LRL",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:energy_cell"
+  }
+}

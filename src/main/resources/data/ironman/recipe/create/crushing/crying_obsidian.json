@@ -1,0 +1,28 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:crying_obsidian"
+    }
+  ],
+  "processing_time": 350,
+  "results": [
+    {
+      "id": "ironman:raw_cobalt"
+    },
+    {
+      "chance": 0.35,
+      "id": "ironman:energy_crystal"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:obsidian"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

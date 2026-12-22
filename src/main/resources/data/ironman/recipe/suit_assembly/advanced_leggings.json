@@ -1,0 +1,22 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "advanced",
+  "slot": "leggings",
+  "base": {
+    "item": "ironman:powered_leggings"
+  },
+  "core": {
+    "item": "ironman:high_capacity_energy_cell"
+  },
+  "plating": {
+    "item": "ironman:advanced_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:microprocessor"
+  },
+  "blueprint": "ironman:blueprint_advanced",
+  "result": "ironman:advanced_leggings",
+  "energy_cost": 12000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:damaged_processor"
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ironman:block/armor_station"
+    },
+    "facing=east": {
+      "model": "ironman:block/armor_station",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "ironman:block/armor_station",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "ironman:block/armor_station",
+      "y": 270
+    }
+  }
+}

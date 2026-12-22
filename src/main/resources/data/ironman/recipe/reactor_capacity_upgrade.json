@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "T": {
+      "item": "ironman:microprocessor"
+    },
+    "E": {
+      "item": "ironman:energy_cell"
+    },
+    "H": {
+      "item": "ironman:high_capacity_energy_cell"
+    }
+  },
+  "pattern": [
+    "ATA",
+    "EHE",
+    "ATA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:reactor_capacity_upgrade"
+  }
+}

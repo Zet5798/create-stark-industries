@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "ironman:item/manifested_nano_blade"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        50
+      ],
+      "translation": [
+        0,
+        3.0,
+        1.5
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        28
+      ],
+      "translation": [
+        1.4,
+        3.2,
+        1.0
+      ],
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ]
+    }
+  }
+}

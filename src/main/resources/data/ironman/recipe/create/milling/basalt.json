@@ -1,0 +1,25 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "minecraft:basalt"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "chance": 0.15,
+      "id": "ironman:titanium_nugget"
+    },
+    {
+      "chance": 0.25,
+      "id": "minecraft:flint"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

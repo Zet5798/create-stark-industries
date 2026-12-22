@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " CS",
+    "TPM",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "ironman:energy_crystal"
+    },
+    "S": {
+      "item": "ironman:magnetic_stabilizer"
+    },
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "T": {
+      "item": "ironman:tungsten_ingot"
+    }
+  },
+  "result": {
+    "id": "ironman:heavy_attachment_wm_sonic_cannon",
+    "count": 1
+  }
+}

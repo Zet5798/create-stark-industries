@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "ironman:heavy_alloy_ingot"
+    },
+    "R": {
+      "item": "ironman:titanium_rod"
+    },
+    "G": {
+      "item": "ironman:precision_gear"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    "HRH",
+    "GPG",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:hydraulic_actuator"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:powered_boots"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:advanced_boots"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:powered_boots"
+        },
+        {
+          "item": "ironman:advanced_armor_plating"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_boots"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:powered_boots"
+        },
+        {
+          "item": "ironman:high_capacity_energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_boots"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:powered_boots"
+        },
+        {
+          "item": "ironman:magnetic_stabilizer"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_boots"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:powered_boots"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:powered_boots"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:powered_boots"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

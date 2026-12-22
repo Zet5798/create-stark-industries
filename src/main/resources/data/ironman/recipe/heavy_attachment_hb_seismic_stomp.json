@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "T T",
+    "AJA",
+    " H "
+  ],
+  "key": {
+    "A": {
+      "item": "ironman:hydraulic_actuator"
+    },
+    "J": {
+      "item": "ironman:reinforced_joint"
+    },
+    "T": {
+      "item": "ironman:tungsten_ingot"
+    },
+    "H": {
+      "item": "ironman:heavy_alloy_ingot"
+    }
+  },
+  "result": {
+    "id": "ironman:heavy_attachment_hb_seismic_stomp",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_mixer/block",
+  "textures": {
+    "2": "ironman:block/gold_titanium_casing_opening",
+    "4": "ironman:block/stark_mixer_side",
+    "11": "ironman:block/stark_press_top",
+    "particle": "ironman:block/stark_mixer_side"
+  }
+}

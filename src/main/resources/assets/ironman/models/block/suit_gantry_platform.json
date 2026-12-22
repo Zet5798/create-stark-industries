@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "ironman:block/suit_gantry_pad",
+    "pad": "ironman:block/suit_gantry_pad",
+    "steel": "ironman:block/machine_steel",
+    "brass": "ironman:block/machine_brass"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "north": { "texture": "#steel" },
+        "south": { "texture": "#steel" },
+        "east":  { "texture": "#steel" },
+        "west":  { "texture": "#steel" },
+        "up":    { "texture": "#brass" },
+        "down":  { "texture": "#steel" }
+      }
+    },
+    {
+      "from": [1, 2, 1],
+      "to": [15, 3, 15],
+      "faces": {
+        "north": { "texture": "#steel" },
+        "south": { "texture": "#steel" },
+        "east":  { "texture": "#steel" },
+        "west":  { "texture": "#steel" },
+        "up":    { "texture": "#pad", "uv": [0, 0, 16, 16] },
+        "down":  { "texture": "#steel" }
+      }
+    }
+  ]
+}

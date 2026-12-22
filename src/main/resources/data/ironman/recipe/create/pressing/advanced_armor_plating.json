@@ -1,0 +1,19 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "item": "ironman:titanium_alloy_ingot"
+    }
+  ],
+  "results": [
+    {
+      "id": "ironman:advanced_armor_plating"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

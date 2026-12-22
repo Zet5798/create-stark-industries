@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "ironman:hydraulic_actuator"
+    },
+    "T": {
+      "item": "ironman:targeting_processor"
+    },
+    "A": {
+      "item": "ironman:titanium_alloy_block"
+    },
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "I": {
+      "item": "ironman:titanium_ingot"
+    },
+    "E": {
+      "item": "ironman:energy_crystal"
+    }
+  },
+  "pattern": [
+    "HTH",
+    "ACA",
+    "IEI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:suit_gantry_platform"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "A": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "ironman:repulsor_component"
+    },
+    "G": {
+      "item": "ironman:microprocessor"
+    }
+  },
+  "pattern": [
+    "PBP",
+    "ARA",
+    "PGP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:blueprint_mark_iii"
+  }
+}

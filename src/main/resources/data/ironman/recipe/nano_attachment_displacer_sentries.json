@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "ironman:nanobot_controller"
+    },
+    "C": {
+      "item": "ironman:focusing_lens"
+    },
+    "A": {
+      "item": "ironman:unibeam_core"
+    },
+    "P": {
+      "item": "ironman:molecular_processor"
+    }
+  },
+  "pattern": [
+    "NPN",
+    "ACA",
+    "NPN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:nano_attachment_displacer_sentries"
+  }
+}

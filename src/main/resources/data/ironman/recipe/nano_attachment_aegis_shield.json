@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "ironman:nanobot_controller"
+    },
+    "C": {
+      "item": "minecraft:shield"
+    },
+    "A": {
+      "item": "ironman:energy_crystal"
+    },
+    "P": {
+      "item": "ironman:molecular_processor"
+    }
+  },
+  "pattern": [
+    "NPN",
+    "ACA",
+    "NPN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:nano_attachment_aegis_shield"
+  }
+}

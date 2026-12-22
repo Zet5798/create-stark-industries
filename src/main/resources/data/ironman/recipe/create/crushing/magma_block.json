@@ -1,0 +1,25 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:magma_block"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "chance": 0.25,
+      "id": "ironman:raw_tungsten"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:magma_cream"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "hulkbuster",
+  "slot": "boots",
+  "base": [
+    {
+      "item": "ironman:advanced_boots"
+    },
+    {
+      "item": "ironman:war_machine_boots"
+    }
+  ],
+  "core": {
+    "item": "ironman:hydraulic_actuator"
+  },
+  "plating": {
+    "item": "ironman:heavy_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:magnetic_stabilizer"
+  },
+  "blueprint": "ironman:blueprint_hulkbuster",
+  "result": "ironman:hulkbuster_boots",
+  "energy_cost": 18000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:damaged_processor"
+}

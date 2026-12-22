@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,charging=false": {
+      "model": "ironman:block/charging_station",
+      "y": 0
+    },
+    "facing=north,charging=true": {
+      "model": "ironman:block/charging_station_on",
+      "y": 0
+    },
+    "facing=east,charging=false": {
+      "model": "ironman:block/charging_station",
+      "y": 90
+    },
+    "facing=east,charging=true": {
+      "model": "ironman:block/charging_station_on",
+      "y": 90
+    },
+    "facing=south,charging=false": {
+      "model": "ironman:block/charging_station",
+      "y": 180
+    },
+    "facing=south,charging=true": {
+      "model": "ironman:block/charging_station_on",
+      "y": 180
+    },
+    "facing=west,charging=false": {
+      "model": "ironman:block/charging_station",
+      "y": 270
+    },
+    "facing=west,charging=true": {
+      "model": "ironman:block/charging_station_on",
+      "y": 270
+    }
+  }
+}

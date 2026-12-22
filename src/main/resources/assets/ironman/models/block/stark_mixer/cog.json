@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/cogwheel_shaftless",
+  "textures": {
+    "1_2": "ironman:block/stark_cogwheel",
+    "particle": "ironman:block/gold_titanium_casing"
+  }
+}

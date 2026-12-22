@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:prototype_chestplate",
+    "ironman:mark_ii_chestplate",
+    "ironman:powered_chestplate",
+    "ironman:mark_v_chestplate",
+    "ironman:advanced_chestplate",
+    "ironman:war_machine_chestplate",
+    "ironman:hulkbuster_chestplate",
+    "ironman:nanotech_chestplate"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:titanium_ore",
+    "ironman:deepslate_titanium_ore",
+    "ironman:titanium_block",
+    "ironman:charging_station",
+    "ironman:armor_station",
+    "ironman:raw_titanium_block",
+    "ironman:titanium_alloy_block",
+    "ironman:energy_crystal_ore",
+    "ironman:deepslate_energy_crystal_ore",
+    "ironman:energy_crystal_block",
+    "ironman:arc_reactor_station",
+    "ironman:energy_storage_block",
+    "ironman:cobalt_ore",
+    "ironman:deepslate_cobalt_ore",
+    "ironman:lithium_ore",
+    "ironman:deepslate_lithium_ore",
+    "ironman:suit_assembly_station",
+    "ironman:suit_gantry_platform"
+  ]
+}

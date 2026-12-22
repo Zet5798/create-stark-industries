@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "ironman:armor_plating"
+    },
+    "S": {
+      "item": "ironman:titanium_ingot"
+    },
+    "B": {
+      "item": "ironman:prototype_chestplate"
+    },
+    "C": {
+      "item": "ironman:arc_reactor"
+    },
+    "T": {
+      "item": "ironman:magnetic_stabilizer"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " PSP ",
+    "PBMTP",
+    "PTCTP",
+    " PSP "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:mark_ii_chestplate"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

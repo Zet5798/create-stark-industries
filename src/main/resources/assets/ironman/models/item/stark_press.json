@@ -1,0 +1,47 @@
+{
+  "parent": "create:block/mechanical_press/item",
+  "textures": {
+    "0": "create:block/axis",
+    "1": "create:block/axis_top",
+    "8": "ironman:block/stark_press_side",
+    "particle": "ironman:block/stark_press_side",
+    "mechanical_press_head": "create:block/mechanical_press_head",
+    "gearbox_top": "ironman:block/stark_gearbox_top",
+    "mechanical_press_pole": "create:block/mechanical_press_pole",
+    "gearbox": "ironman:block/gold_titanium_casing_opening",
+    "mechanical_press_top": "ironman:block/stark_press_top",
+    "mechanical_press_bottom": "ironman:block/stark_press_bottom",
+    "4": "ironman:block/stark_press_side"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -2,
+        0
+      ],
+      "scale": [
+        0.55,
+        0.55,
+        0.55
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        -2.75,
+        -0.0625
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

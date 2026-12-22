@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "ironman:programmable_nanomaterial"
+    },
+    "C": {
+      "item": "minecraft:blaze_rod"
+    },
+    "A": {
+      "item": "ironman:compact_energy_cell"
+    },
+    "P": {
+      "item": "ironman:molecular_processor"
+    }
+  },
+  "pattern": [
+    "NPN",
+    "ACA",
+    "NPN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:nano_attachment_heat_pulse_thrusters"
+  }
+}

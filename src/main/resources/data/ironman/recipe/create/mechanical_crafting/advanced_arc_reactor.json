@@ -1,0 +1,46 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:advanced_armor_plating"
+    },
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "H": {
+      "item": "ironman:high_capacity_energy_cell"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "R": {
+      "item": "ironman:arc_reactor"
+    },
+    "C": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "ASMSA",
+    "SHNHS",
+    "SMRMS",
+    "SHCHS",
+    "ASMSA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:advanced_arc_reactor"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

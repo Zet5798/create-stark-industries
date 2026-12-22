@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    },
+    "S": {
+      "item": "ironman:tungsten_ingot"
+    },
+    "B": {
+      "item": "ironman:powered_leggings"
+    },
+    "C": {
+      "item": "ironman:high_capacity_energy_cell"
+    },
+    "T": {
+      "item": "ironman:ballistic_module"
+    },
+    "X": {
+      "item": "ironman:heavy_armor_plating"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "BCT",
+    "PXP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:war_machine_leggings"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "ironman:cobalt_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "E": {
+      "item": "ironman:energy_crystal"
+    }
+  },
+  "pattern": [
+    "CIC",
+    "RER",
+    "CIC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:magnetic_stabilizer"
+  }
+}

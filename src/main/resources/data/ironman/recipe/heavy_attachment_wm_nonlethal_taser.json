@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "R R",
+    "LCB",
+    " P "
+  ],
+  "key": {
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "L": {
+      "item": "ironman:lithium_dust"
+    },
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    },
+    "B": {
+      "item": "ironman:ballistic_module"
+    },
+    "R": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "result": {
+    "id": "ironman:heavy_attachment_wm_nonlethal_taser",
+    "count": 1
+  }
+}

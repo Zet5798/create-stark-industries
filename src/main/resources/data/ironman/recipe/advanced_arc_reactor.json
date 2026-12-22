@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:advanced_armor_plating"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "R": {
+      "item": "ironman:arc_reactor"
+    },
+    "H": {
+      "item": "ironman:high_capacity_energy_cell"
+    }
+  },
+  "pattern": [
+    "ANA",
+    "MRM",
+    "AHA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:advanced_arc_reactor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

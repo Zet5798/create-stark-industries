@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "ironman:lithium_dust"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "S": {
+      "item": "ironman:silicon_wafer"
+    }
+  },
+  "pattern": [
+    "LGL",
+    "AMA",
+    "GSG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:compact_energy_cell"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "mark_ii",
+  "slot": "leggings",
+  "base": {
+    "item": "ironman:prototype_leggings"
+  },
+  "core": {
+    "item": "ironman:energy_cell"
+  },
+  "plating": {
+    "item": "ironman:armor_plating"
+  },
+  "tech": {
+    "item": "ironman:precision_gear"
+  },
+  "blueprint": "ironman:blueprint_mark_ii",
+  "result": "ironman:mark_ii_leggings",
+  "energy_cost": 4000
+}

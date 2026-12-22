@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:advanced_leggings"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:hulkbuster_leggings"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_leggings"
+        },
+        {
+          "item": "ironman:heavy_armor_plating"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_leggings"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_leggings"
+        },
+        {
+          "item": "ironman:high_capacity_energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_leggings"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_leggings"
+        },
+        {
+          "item": "ironman:hydraulic_actuator"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_leggings"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_leggings"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_leggings"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:advanced_leggings"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

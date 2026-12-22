@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "ironman:silicon_wafer"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "T": {
+      "item": "ironman:targeting_processor"
+    },
+    "N": {
+      "item": "ironman:programmable_nanomaterial"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "MTN",
+    "SAS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:molecular_processor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

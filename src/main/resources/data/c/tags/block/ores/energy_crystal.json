@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:energy_crystal_ore",
+    "ironman:deepslate_energy_crystal_ore"
+  ]
+}

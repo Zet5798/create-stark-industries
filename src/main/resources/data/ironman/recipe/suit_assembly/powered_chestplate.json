@@ -1,0 +1,25 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "powered",
+  "slot": "chestplate",
+  "base": {
+    "item": "ironman:mark_ii_chestplate"
+  },
+  "core": [
+    {
+      "item": "ironman:arc_reactor"
+    },
+    {
+      "item": "ironman:high_capacity_energy_cell"
+    }
+  ],
+  "plating": {
+    "item": "ironman:advanced_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:repulsor_component"
+  },
+  "blueprint": "ironman:blueprint_mark_iii",
+  "result": "ironman:powered_chestplate",
+  "energy_cost": 6000
+}

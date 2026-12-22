@@ -1,0 +1,12 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "axis": "create:block/axis",
+    "axis_top": "create:block/axis_top",
+    "plates": "ironman:block/stark_crushing_wheel_plates",
+    "insert": "ironman:block/stark_crushing_wheel_insert",
+    "spruce_log_top": "ironman:block/gold_titanium_casing_opening",
+    "particle": "ironman:block/gold_titanium_casing"
+  }
+}

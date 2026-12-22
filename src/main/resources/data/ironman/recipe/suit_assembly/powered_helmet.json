@@ -1,0 +1,20 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "powered",
+  "slot": "helmet",
+  "base": {
+    "item": "ironman:mark_ii_helmet"
+  },
+  "core": {
+    "item": "ironman:high_capacity_energy_cell"
+  },
+  "plating": {
+    "item": "ironman:advanced_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:microprocessor"
+  },
+  "blueprint": "ironman:blueprint_mark_iii",
+  "result": "ironman:powered_helmet",
+  "energy_cost": 6000
+}

@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "ironman:armor_plating"
+    },
+    "S": {
+      "item": "ironman:titanium_ingot"
+    },
+    "B": {
+      "item": "ironman:prototype_boots"
+    },
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "T": {
+      "item": "ironman:magnetic_stabilizer"
+    },
+    "X": {
+      "item": "ironman:armor_plating"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "BCT",
+    "PXP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:mark_ii_boots"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

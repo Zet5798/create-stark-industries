@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "T": {
+      "item": "ironman:titanium_ingot"
+    },
+    "A": {
+      "item": "ironman:advanced_circuitry"
+    },
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "M": {
+      "item": "ironman:magnetic_stabilizer"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "ACA",
+    "PMP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:blueprint_mark_ii"
+  }
+}

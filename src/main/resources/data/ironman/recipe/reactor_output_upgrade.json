@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "G": {
+      "item": "minecraft:blaze_powder"
+    },
+    "R": {
+      "item": "ironman:repulsor_component"
+    },
+    "C": {
+      "item": "ironman:microprocessor"
+    }
+  },
+  "pattern": [
+    "AGA",
+    "RCR",
+    "AGA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:reactor_output_upgrade"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "ironman:mark_iii",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "ironman:war_machine_chestplate"
+    },
+    "title": {
+      "translate": "advancement.ironman.war_machine.title"
+    },
+    "description": {
+      "translate": "advancement.ironman.war_machine.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "crafted_war_machine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ironman:war_machine_chestplate"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "create:andesite_casing"
+    },
+    "G": {
+      "item": "create:cogwheel"
+    },
+    "K": {
+      "item": "ironman:armor_plating"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "C": {
+      "item": "create:brass_sheet"
+    }
+  },
+  "pattern": [
+    "AGA",
+    "KMK",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:armor_station"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

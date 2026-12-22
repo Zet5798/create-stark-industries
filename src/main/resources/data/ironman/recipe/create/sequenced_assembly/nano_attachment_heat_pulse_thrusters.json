@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:molecular_processor"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:nano_attachment_heat_pulse_thrusters"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        },
+        {
+          "item": "ironman:programmable_nanomaterial"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        },
+        {
+          "item": "minecraft:blaze_rod"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        },
+        {
+          "item": "ironman:compact_energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:molecular_processor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:molecular_processor"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:molecular_processor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

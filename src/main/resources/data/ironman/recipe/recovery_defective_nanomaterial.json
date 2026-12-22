@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "ironman:defective_nanomaterial"
+    },
+    {
+      "item": "ironman:lithium_dust"
+    },
+    {
+      "item": "ironman:cobalt_ingot"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:programmable_nanomaterial"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

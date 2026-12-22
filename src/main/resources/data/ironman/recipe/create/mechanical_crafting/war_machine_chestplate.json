@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    },
+    "S": {
+      "item": "ironman:tungsten_ingot"
+    },
+    "B": {
+      "item": "ironman:powered_chestplate"
+    },
+    "C": {
+      "item": "ironman:ammunition_system"
+    },
+    "T": {
+      "item": "ironman:ballistic_module"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " PSP ",
+    "PBMTP",
+    "PTCTP",
+    " PSP "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:war_machine_chestplate"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " AB",
+    "HTP",
+    " PH"
+  ],
+  "key": {
+    "A": {
+      "item": "ironman:ammunition_system"
+    },
+    "B": {
+      "item": "ironman:ballistic_module"
+    },
+    "H": {
+      "item": "ironman:heavy_alloy_ingot"
+    },
+    "T": {
+      "item": "ironman:targeting_processor"
+    },
+    "P": {
+      "item": "ironman:heavy_armor_plating"
+    }
+  },
+  "result": {
+    "id": "ironman:heavy_attachment_wm_shoulder_minigun",
+    "count": 1
+  }
+}

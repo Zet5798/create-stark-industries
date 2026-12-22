@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "ironman:tungsten_ingot"
+    },
+    "C": {
+      "item": "ironman:cobalt_ingot"
+    },
+    "R": {
+      "item": "ironman:titanium_rod"
+    },
+    "G": {
+      "item": "ironman:precision_gear"
+    },
+    "T": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    "WCR",
+    "GTG",
+    "RCW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:reinforced_joint"
+  }
+}

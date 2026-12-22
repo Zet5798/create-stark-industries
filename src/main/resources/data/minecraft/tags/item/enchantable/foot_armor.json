@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:prototype_boots",
+    "ironman:mark_ii_boots",
+    "ironman:powered_boots",
+    "ironman:mark_v_boots",
+    "ironman:advanced_boots",
+    "ironman:war_machine_boots",
+    "ironman:hulkbuster_boots",
+    "ironman:nanotech_boots"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": {
+      "item": "ironman:molecular_processor"
+    },
+    "C": {
+      "item": "ironman:ammunition_system"
+    },
+    "A": {
+      "item": "ironman:ballistic_module"
+    },
+    "P": {
+      "item": "ironman:molecular_processor"
+    }
+  },
+  "pattern": [
+    "NPN",
+    "ACA",
+    "NPN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:nano_attachment_cannon_arm"
+  }
+}

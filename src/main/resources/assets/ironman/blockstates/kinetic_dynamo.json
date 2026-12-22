@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "ironman:block/kinetic_dynamo"
+    },
+    "facing=south": {
+      "model": "ironman:block/kinetic_dynamo",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "ironman:block/kinetic_dynamo",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "ironman:block/kinetic_dynamo",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "ironman:block/kinetic_dynamo",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "ironman:block/kinetic_dynamo",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "ironman:deepslate_lithium_ore"
+    }
+  ],
+  "processing_time": 280,
+  "results": [
+    {
+      "count": 4,
+      "id": "ironman:lithium_dust"
+    },
+    {
+      "chance": 0.65,
+      "id": "ironman:lithium_dust"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

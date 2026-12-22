@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "W": {
+      "item": "ironman:tungsten_ingot"
+    },
+    "B": {
+      "item": "ironman:ballistic_module"
+    },
+    "T": {
+      "item": "ironman:targeting_processor"
+    },
+    "A": {
+      "item": "ironman:ammunition_system"
+    },
+    "H": {
+      "item": "ironman:heavy_armor_plating"
+    }
+  },
+  "pattern": [
+    "PWP",
+    "BTA",
+    "PHP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:blueprint_war_machine"
+  }
+}

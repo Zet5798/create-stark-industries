@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:prototype_leggings",
+    "ironman:mark_ii_leggings",
+    "ironman:powered_leggings",
+    "ironman:mark_v_leggings",
+    "ironman:advanced_leggings",
+    "ironman:war_machine_leggings",
+    "ironman:hulkbuster_leggings",
+    "ironman:nanotech_leggings"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "ironman:programmable_nanomaterial"
+    },
+    "C": {
+      "item": "ironman:compact_energy_cell"
+    },
+    "M": {
+      "item": "ironman:molecular_processor"
+    },
+    "U": {
+      "item": "ironman:unibeam_core"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "pattern": [
+    "NCN",
+    "MUE",
+    "NCN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:nanobot_controller"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

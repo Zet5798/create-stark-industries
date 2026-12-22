@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:advanced_armor_plating"
+    },
+    "L": {
+      "item": "ironman:focusing_lens"
+    },
+    "M": {
+      "item": "ironman:magnetic_stabilizer"
+    },
+    "C": {
+      "item": "ironman:high_capacity_energy_cell"
+    },
+    "F": {
+      "item": "ironman:targeting_processor"
+    },
+    "R": {
+      "item": "ironman:repulsor_component"
+    }
+  },
+  "pattern": [
+    "ALA",
+    "MCF",
+    "ARA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:unibeam_core"
+  }
+}

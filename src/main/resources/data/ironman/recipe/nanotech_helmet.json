@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "ironman:programmable_nanomaterial"
+    },
+    "S": {
+      "item": "ironman:advanced_arc_reactor"
+    },
+    "B": {
+      "item": "ironman:advanced_helmet"
+    },
+    "C": {
+      "item": "ironman:compact_energy_cell"
+    },
+    "T": {
+      "item": "ironman:molecular_processor"
+    },
+    "X": {
+      "item": "ironman:programmable_nanomaterial"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "BCT",
+    "PXP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:nanotech_helmet"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

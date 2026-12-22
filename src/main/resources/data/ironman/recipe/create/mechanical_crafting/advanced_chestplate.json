@@ -1,0 +1,42 @@
+{
+  "type": "create:mechanical_crafting",
+  "accept_mirrored": true,
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "ironman:advanced_armor_plating"
+    },
+    "S": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "B": {
+      "item": "ironman:powered_chestplate"
+    },
+    "C": {
+      "item": "ironman:advanced_arc_reactor"
+    },
+    "T": {
+      "item": "ironman:unibeam_core"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    " PSP ",
+    "PBMTP",
+    "PTCTP",
+    " PSP "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:advanced_chestplate"
+  },
+  "show_notification": true,
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

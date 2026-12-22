@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_saw/vertical",
+  "textures": {
+    "gearbox_top": "ironman:block/stark_gearbox_top",
+    "gearbox": "ironman:block/gold_titanium_casing_opening",
+    "andesite_casing_short": "ironman:block/stark_casing_short",
+    "particle": "ironman:block/stark_saw_top",
+    "mechanical_saw_top": "ironman:block/stark_saw_top"
+  }
+}

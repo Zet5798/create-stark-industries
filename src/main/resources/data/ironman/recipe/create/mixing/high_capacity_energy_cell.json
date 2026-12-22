@@ -1,0 +1,32 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "ironman:energy_cell"
+    },
+    {
+      "item": "ironman:lithium_dust"
+    },
+    {
+      "item": "ironman:lithium_dust"
+    },
+    {
+      "item": "ironman:energy_crystal"
+    },
+    {
+      "item": "ironman:advanced_circuitry"
+    }
+  ],
+  "results": [
+    {
+      "id": "ironman:high_capacity_energy_cell"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

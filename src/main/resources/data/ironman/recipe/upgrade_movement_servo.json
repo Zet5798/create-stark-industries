@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "C": {
+      "item": "minecraft:rabbit_foot"
+    }
+  },
+  "pattern": [
+    "AMA",
+    "ACA",
+    "AMA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:upgrade_movement_servo"
+  }
+}

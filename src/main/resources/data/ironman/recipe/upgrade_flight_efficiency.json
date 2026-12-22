@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "C": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "pattern": [
+    "AMA",
+    "ACA",
+    "AMA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:upgrade_flight_efficiency"
+  }
+}

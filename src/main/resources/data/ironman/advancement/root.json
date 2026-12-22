@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "ironman:arc_reactor"
+    },
+    "title": {
+      "translate": "advancement.ironman.root.title"
+    },
+    "description": {
+      "translate": "advancement.ironman.root.description"
+    },
+    "background": "minecraft:textures/block/deepslate_bricks.png",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_titanium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ironman:titanium_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "ironman:armor_plating"
+    },
+    "G": {
+      "item": "ironman:precision_gear"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    "PGP",
+    "I I",
+    "C C"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:prototype_leggings"
+  }
+}

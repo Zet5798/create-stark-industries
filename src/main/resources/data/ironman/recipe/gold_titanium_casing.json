@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AGA",
+    "GTG",
+    "AGA"
+  ],
+  "key": {
+    "A": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "T": {
+      "item": "ironman:titanium_block"
+    }
+  },
+  "result": {
+    "id": "ironman:gold_titanium_casing",
+    "count": 4
+  }
+}

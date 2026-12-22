@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:smithing_transform",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ],
+  "addition": {
+    "item": "minecraft:diamond"
+  },
+  "base": {
+    "item": "ironman:incomplete_arc_reactor"
+  },
+  "result": {
+    "id": "ironman:arc_reactor"
+  },
+  "template": {
+    "item": "ironman:microprocessor"
+  }
+}

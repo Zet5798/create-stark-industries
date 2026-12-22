@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_drill/block",
+  "textures": {
+    "4": "ironman:block/stark_drill_top",
+    "10": "ironman:block/stark_casing_very_short",
+    "gearbox_top": "ironman:block/stark_gearbox_top",
+    "particle": "ironman:block/gold_titanium_casing",
+    "gearbox": "ironman:block/gold_titanium_casing_opening",
+    "8": "ironman:block/stark_drill_top"
+  }
+}

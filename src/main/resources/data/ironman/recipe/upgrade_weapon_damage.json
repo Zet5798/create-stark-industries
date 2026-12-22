@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "C": {
+      "item": "ironman:repulsor_component"
+    }
+  },
+  "pattern": [
+    "AMA",
+    "ACA",
+    "AMA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:upgrade_weapon_damage"
+  }
+}

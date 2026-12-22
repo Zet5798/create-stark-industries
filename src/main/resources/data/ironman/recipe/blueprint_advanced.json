@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "U": {
+      "item": "ironman:unibeam_core"
+    },
+    "T": {
+      "item": "ironman:targeting_processor"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "A": {
+      "item": "ironman:high_capacity_energy_cell"
+    }
+  },
+  "pattern": [
+    "PUP",
+    "TNT",
+    "PAP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:blueprint_advanced"
+  }
+}

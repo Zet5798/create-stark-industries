@@ -1,0 +1,25 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "ironman:scorched_slag"
+    }
+  ],
+  "processing_time": 160,
+  "results": [
+    {
+      "count": 4,
+      "id": "ironman:titanium_nugget"
+    },
+    {
+      "chance": 0.75,
+      "id": "minecraft:redstone"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

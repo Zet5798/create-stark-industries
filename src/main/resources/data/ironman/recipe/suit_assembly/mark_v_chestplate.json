@@ -1,0 +1,25 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "mark_v",
+  "slot": "chestplate",
+  "base": [
+    {
+      "item": "ironman:mark_ii_chestplate"
+    },
+    {
+      "item": "ironman:powered_chestplate"
+    }
+  ],
+  "core": {
+    "item": "ironman:compact_energy_cell"
+  },
+  "plating": {
+    "item": "ironman:advanced_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:folding_mechanism"
+  },
+  "blueprint": "ironman:blueprint_mark_v",
+  "result": "ironman:mark_v_chestplate",
+  "energy_cost": 6500
+}

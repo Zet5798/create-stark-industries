@@ -1,0 +1,22 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "nanotech",
+  "slot": "chestplate",
+  "base": {
+    "item": "ironman:advanced_chestplate"
+  },
+  "core": {
+    "item": "ironman:nanobot_controller"
+  },
+  "plating": {
+    "item": "ironman:programmable_nanomaterial"
+  },
+  "tech": {
+    "item": "ironman:molecular_processor"
+  },
+  "blueprint": "ironman:blueprint_nanotech",
+  "result": "ironman:nanotech_chestplate",
+  "energy_cost": 25000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:defective_nanomaterial"
+}

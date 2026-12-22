@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_saw/horizontal",
+  "textures": {
+    "slit": "ironman:block/stark_saw_top_no_slot",
+    "particle": "ironman:block/stark_gearbox_top",
+    "gearbox_top": "ironman:block/stark_gearbox_top",
+    "encased_belt": "ironman:block/stark_encased_chain_drive",
+    "gearbox": "ironman:block/gold_titanium_casing_opening",
+    "andesite_casing_short": "ironman:block/stark_casing_short"
+  }
+}

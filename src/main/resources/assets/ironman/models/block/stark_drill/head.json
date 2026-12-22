@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_drill/head",
+  "textures": {
+    "0": "create:block/axis_top",
+    "1": "create:block/axis",
+    "2": "block/anvil",
+    "10": "ironman:block/stark_casing_very_short",
+    "particle": "block/anvil"
+  }
+}

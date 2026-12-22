@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "A": {
+      "item": "ironman:advanced_armor_plating"
+    },
+    "D": {
+      "item": "create:deployer"
+    },
+    "C": {
+      "item": "create:cogwheel"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    }
+  },
+  "pattern": [
+    "BPB",
+    "ADA",
+    "CMC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:suit_assembly_station"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

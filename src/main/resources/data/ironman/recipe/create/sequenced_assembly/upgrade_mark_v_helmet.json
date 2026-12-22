@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:mark_ii_helmet"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:mark_v_helmet"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:mark_ii_helmet"
+        },
+        {
+          "item": "ironman:advanced_armor_plating"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:mark_ii_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:mark_ii_helmet"
+        },
+        {
+          "item": "ironman:compact_energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:mark_ii_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:mark_ii_helmet"
+        },
+        {
+          "item": "ironman:microprocessor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:mark_ii_helmet"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:mark_ii_helmet"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:mark_ii_helmet"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:mark_ii_helmet"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

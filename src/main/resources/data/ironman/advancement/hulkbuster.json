@@ -1,0 +1,30 @@
+{
+  "parent": "ironman:advanced_suit",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "ironman:hulkbuster_chestplate"
+    },
+    "title": {
+      "translate": "advancement.ironman.hulkbuster.title"
+    },
+    "description": {
+      "translate": "advancement.ironman.hulkbuster.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "crafted_hulkbuster": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ironman:hulkbuster_chestplate"
+          }
+        ]
+      }
+    }
+  }
+}

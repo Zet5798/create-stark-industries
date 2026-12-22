@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ironman:item/nano_attachment_displacer_sentries"
+  }
+}

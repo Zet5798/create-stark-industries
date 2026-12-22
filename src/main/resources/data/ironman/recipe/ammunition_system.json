@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "item": "ironman:tungsten_ingot"
+    },
+    "G": {
+      "item": "ironman:precision_gear"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    },
+    "D": {
+      "item": "minecraft:dispenser"
+    },
+    "H": {
+      "item": "ironman:heavy_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "WGW",
+    "TDT",
+    "WHW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:ammunition_system"
+  }
+}

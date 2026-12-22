@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "N": {
+      "item": "ironman:programmable_nanomaterial"
+    },
+    "M": {
+      "item": "ironman:molecular_processor"
+    },
+    "C": {
+      "item": "ironman:nanobot_controller"
+    },
+    "E": {
+      "item": "ironman:compact_energy_cell"
+    }
+  },
+  "pattern": [
+    "PNP",
+    "MCM",
+    "PEP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:blueprint_nanotech"
+  }
+}

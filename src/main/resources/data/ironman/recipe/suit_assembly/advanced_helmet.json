@@ -1,0 +1,22 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "advanced",
+  "slot": "helmet",
+  "base": {
+    "item": "ironman:powered_helmet"
+  },
+  "core": {
+    "item": "ironman:high_capacity_energy_cell"
+  },
+  "plating": {
+    "item": "ironman:advanced_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:targeting_processor"
+  },
+  "blueprint": "ironman:blueprint_advanced",
+  "result": "ironman:advanced_helmet",
+  "energy_cost": 12000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:damaged_processor"
+}

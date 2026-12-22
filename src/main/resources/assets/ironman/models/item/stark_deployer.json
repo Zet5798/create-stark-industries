@@ -1,0 +1,114 @@
+{
+  "parent": "create:block/deployer/item",
+  "textures": {
+    "0": "create:block/axis",
+    "1": "create:block/axis_top",
+    "6": "ironman:block/stark_piston_bottom",
+    "7": "ironman:block/stark_piston_inner",
+    "10": "ironman:block/stark_casing_piston",
+    "18": "create:block/deployer",
+    "particle": "ironman:block/stark_gearbox_top",
+    "gearbox_top": "ironman:block/stark_gearbox_top",
+    "gearbox": "ironman:block/gold_titanium_casing_opening",
+    "andesite_casing_short": "ironman:block/stark_casing_short",
+    "mechanical_press_pole": "create:block/mechanical_press_pole",
+    "mechanical_press_head": "create:block/mechanical_press_head",
+    "5": "ironman:block/stark_casing_piston"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.375,
+        0.375,
+        0.375
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        45,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

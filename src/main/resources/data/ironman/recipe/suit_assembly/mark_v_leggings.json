@@ -1,0 +1,25 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "mark_v",
+  "slot": "leggings",
+  "base": [
+    {
+      "item": "ironman:mark_ii_leggings"
+    },
+    {
+      "item": "ironman:powered_leggings"
+    }
+  ],
+  "core": {
+    "item": "ironman:compact_energy_cell"
+  },
+  "plating": {
+    "item": "ironman:advanced_armor_plating"
+  },
+  "tech": {
+    "item": "ironman:folding_mechanism"
+  },
+  "blueprint": "ironman:blueprint_mark_v",
+  "result": "ironman:mark_v_leggings",
+  "energy_cost": 6500
+}

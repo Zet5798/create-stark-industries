@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:titanium_ore",
+    "ironman:cobalt_ore",
+    "ironman:lithium_ore",
+    "ironman:tungsten_ore",
+    "ironman:energy_crystal_ore",
+    "ironman:deepslate_titanium_ore",
+    "ironman:deepslate_cobalt_ore",
+    "ironman:deepslate_lithium_ore",
+    "ironman:deepslate_tungsten_ore",
+    "ironman:deepslate_energy_crystal_ore"
+  ]
+}

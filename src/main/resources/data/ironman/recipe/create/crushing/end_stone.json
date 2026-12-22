@@ -1,0 +1,25 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "minecraft:end_stone"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "chance": 0.55,
+      "id": "ironman:lithium_dust"
+    },
+    {
+      "chance": 0.15,
+      "id": "ironman:energy_crystal"
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

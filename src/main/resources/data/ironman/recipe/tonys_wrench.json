@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "T T",
+    " G ",
+    " C "
+  ],
+  "key": {
+    "T": {
+      "item": "ironman:titanium_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "ironman:energy_crystal"
+    }
+  },
+  "result": {
+    "id": "ironman:tonys_wrench",
+    "count": 1
+  }
+}

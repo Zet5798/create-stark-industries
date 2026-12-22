@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "H": {
+      "item": "ironman:heavy_armor_plating"
+    },
+    "Y": {
+      "item": "ironman:hydraulic_actuator"
+    },
+    "J": {
+      "item": "ironman:reinforced_joint"
+    },
+    "R": {
+      "item": "ironman:magnetic_stabilizer"
+    },
+    "E": {
+      "item": "ironman:high_capacity_energy_cell"
+    }
+  },
+  "pattern": [
+    "PHP",
+    "YJR",
+    "PEP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:blueprint_hulkbuster"
+  }
+}

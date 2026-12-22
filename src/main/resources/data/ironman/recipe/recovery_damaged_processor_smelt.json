@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 150,
+  "experience": 0.5,
+  "ingredient": {
+    "item": "ironman:damaged_processor"
+  },
+  "result": {
+    "count": 1,
+    "id": "ironman:silicon_wafer"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:armor_plating"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "H": {
+      "item": "ironman:high_capacity_energy_cell"
+    },
+    "T": {
+      "item": "ironman:titanium_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "ARA",
+    "CHC",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:energy_storage_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

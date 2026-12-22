@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "ironman:blueprint_war_machine",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ironman:blueprint_hulkbuster",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ironman:blueprint_nanotech",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "ironman:raw_tungsten",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 2.0,
+                "max": 4.0
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 7
+        }
+      ]
+    }
+  ]
+}

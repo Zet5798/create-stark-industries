@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,active=false": { "model": "ironman:block/suit_gantry_platform" },
+    "facing=east,active=false":  { "model": "ironman:block/suit_gantry_platform", "y": 90 },
+    "facing=south,active=false": { "model": "ironman:block/suit_gantry_platform", "y": 180 },
+    "facing=west,active=false":  { "model": "ironman:block/suit_gantry_platform", "y": 270 },
+    "facing=north,active=true":  { "model": "ironman:block/suit_gantry_platform_active" },
+    "facing=east,active=true":   { "model": "ironman:block/suit_gantry_platform_active", "y": 90 },
+    "facing=south,active=true":  { "model": "ironman:block/suit_gantry_platform_active", "y": 180 },
+    "facing=west,active=true":   { "model": "ironman:block/suit_gantry_platform_active", "y": 270 }
+  }
+}

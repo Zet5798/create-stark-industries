@@ -1,0 +1,7 @@
+{
+  "parent": "ironman:block/suit_gantry_platform",
+  "textures": {
+    "particle": "ironman:block/suit_gantry_pad_active",
+    "pad": "ironman:block/suit_gantry_pad_active"
+  }
+}

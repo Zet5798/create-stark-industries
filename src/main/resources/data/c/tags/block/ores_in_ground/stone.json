@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "ironman:titanium_ore",
+    "ironman:cobalt_ore",
+    "ironman:lithium_ore",
+    "ironman:tungsten_ore",
+    "ironman:energy_crystal_ore"
+  ]
+}

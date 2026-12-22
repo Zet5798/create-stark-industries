@@ -1,0 +1,84 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:advanced_boots"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "ironman:nanotech_boots"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_boots"
+        },
+        {
+          "item": "ironman:programmable_nanomaterial"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_boots"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_boots"
+        },
+        {
+          "item": "ironman:compact_energy_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_boots"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_boots"
+        },
+        {
+          "item": "ironman:molecular_processor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_boots"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:advanced_boots"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:advanced_boots"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:advanced_boots"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

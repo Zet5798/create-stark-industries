@@ -1,0 +1,22 @@
+{
+  "type": "ironman:suit_assembly",
+  "target_tier": "nanotech",
+  "slot": "leggings",
+  "base": {
+    "item": "ironman:advanced_leggings"
+  },
+  "core": {
+    "item": "ironman:compact_energy_cell"
+  },
+  "plating": {
+    "item": "ironman:programmable_nanomaterial"
+  },
+  "tech": {
+    "item": "ironman:molecular_processor"
+  },
+  "blueprint": "ironman:blueprint_nanotech",
+  "result": "ironman:nanotech_leggings",
+  "energy_cost": 25000,
+  "failure_chance": 0.15,
+  "defect_output": "ironman:defective_nanomaterial"
+}

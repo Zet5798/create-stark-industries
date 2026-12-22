@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": {
+      "item": "ironman:advanced_armor_plating"
+    },
+    "S": {
+      "item": "ironman:titanium_alloy_ingot"
+    },
+    "B": {
+      "item": "ironman:mark_ii_boots"
+    },
+    "C": {
+      "item": "ironman:compact_energy_cell"
+    },
+    "T": {
+      "item": "ironman:folding_mechanism"
+    },
+    "X": {
+      "item": "ironman:advanced_armor_plating"
+    }
+  },
+  "pattern": [
+    "PSP",
+    "BCT",
+    "PXP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:mark_v_boots"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

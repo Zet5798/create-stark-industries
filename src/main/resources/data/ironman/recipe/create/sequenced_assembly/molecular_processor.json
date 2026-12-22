@@ -1,0 +1,89 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "ironman:microprocessor"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "chance": 88.0,
+      "id": "ironman:molecular_processor"
+    },
+    {
+      "chance": 12.0,
+      "id": "ironman:damaged_processor"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:microprocessor"
+        },
+        {
+          "item": "ironman:silicon_wafer"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:microprocessor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:microprocessor"
+        },
+        {
+          "item": "ironman:programmable_nanomaterial"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:microprocessor"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "ironman:microprocessor"
+        },
+        {
+          "item": "minecraft:amethyst_shard"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:microprocessor"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "ironman:microprocessor"
+        }
+      ],
+      "results": [
+        {
+          "id": "ironman:microprocessor"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "ironman:microprocessor"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

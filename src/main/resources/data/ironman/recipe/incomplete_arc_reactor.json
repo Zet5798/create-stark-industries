@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "ironman:arc_reactor_component"
+    },
+    "M": {
+      "item": "ironman:microprocessor"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "E": {
+      "item": "ironman:energy_cell"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "pattern": [
+    " T ",
+    "MCE",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:incomplete_arc_reactor"
+  }
+}

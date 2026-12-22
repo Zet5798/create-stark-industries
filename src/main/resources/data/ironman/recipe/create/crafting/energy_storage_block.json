@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "create:copper_casing"
+    },
+    "B": {
+      "item": "create:brass_casing"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "H": {
+      "item": "ironman:high_capacity_energy_cell"
+    }
+  },
+  "pattern": [
+    "CBC",
+    "RHR",
+    "CBC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:energy_storage_block"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ]
+}

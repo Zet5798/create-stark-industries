@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "ironman:armor_plating"
+    },
+    "P": {
+      "item": "ironman:microprocessor"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "C": {
+      "item": "ironman:energy_cell"
+    },
+    "T": {
+      "item": "ironman:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "APA",
+    "RCR",
+    "TTT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ironman:charging_station"
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create"
+      }
+    }
+  ]
+}

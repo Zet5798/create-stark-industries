@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "ceiling=false": {
+      "model": "ironman:block/stark_mechanical_arm/block"
+    },
+    "ceiling=true": {
+      "model": "ironman:block/stark_mechanical_arm/block",
+      "x": 180
+    }
+  }
+}
