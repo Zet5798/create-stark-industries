@@ -29,7 +29,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build & JUnit Tests
-        run: ./gradlew build --console=plain
+        run: ./gradlew build --console=plain --stacktrace
 
       - name: Verify Deterministic Release JAR
         run: |
