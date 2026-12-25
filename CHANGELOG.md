@@ -2,6 +2,20 @@
 
 All notable changes to **Create: Stark Industries** (`ironman`) are documented in this file.
 
+## [1.1.1] - 2026-12-25
+
+### Changed
+
+- Overhauled the Gold-Titanium Casing texture family (`gold_titanium_casing`, `gold_titanium_casing_connected`, `gold_titanium_casing_opening`, `gold_titanium_encased_cogwheel_side`, `gold_titanium_encased_cogwheel_side_connected`, `gold_titanium_casing_inner`, and `gold_titanium_encased_pipe`) to use cohesive brushed dark-titanium armor plating with a sleeker machined gold bevel, matching corner rivets, circular bearing/pipe flange openings, and clean LabPBR 1.3 `_n` / `_s` maps.
+
+### Fixed
+
+- Registered `GOLD_TITANIUM_CASING` and all four encased blocks (`gold_titanium_encased_shaft`, `gold_titanium_encased_cogwheel`, `gold_titanium_encased_large_cogwheel`, and `gold_titanium_encased_pipe`) in Create's `CASING_CONNECTIVITY` during `FMLClientSetupEvent` so adjacent casings and encased blocks now seamlessly connect along valid faces, matching Create's `EncasedCTBehaviour` rules.
+- Fixed `GOLD_TITANIUM_ENCASED_COGWHEEL` to pass vertical/horizontal `sideShifts` via the 2-argument `EncasedCogCTBehaviour` constructor instead of defaulting to `large = true`.
+- Fixed `gold_titanium_encased_cogwheel_side.png` to use Create's horizontal cutaway slot (`x=2..13, y=6..9` transparent) instead of a square-hole border, added the missing 32x32 `gold_titanium_encased_cogwheel_side_connected.png` sprite sheet, pointed all four `gold_titanium_encased_large_cogwheel*.json` models to it, and replaced the inner cavity texture `"1"` with `gold_titanium_casing_inner`.
+- Replaced the copper `create:block/encased_fluid_pipe/block_open` open face on `gold_titanium_encased_pipe` with a matching `gold_titanium_encased_pipe_open` model and texture, and added `.noOcclusion()` to `CreateCompat.casingProps()` to match Create's encased blocks.
+- Added `EncasedCasingAssetsTest` to lock texture dimensions, transparent cogwheel slots, and encased model/blockstate references in JUnit.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added (Phases 7.2 & 7.3)

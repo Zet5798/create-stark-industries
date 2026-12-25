@@ -11,7 +11,7 @@
     },
     {
       "apply": {
-        "model": "create:block/encased_fluid_pipe/block_open",
+        "model": "ironman:block/gold_titanium_encased_pipe_open",
         "x": -90
       },
       "when": {
@@ -29,7 +29,7 @@
     },
     {
       "apply": {
-        "model": "create:block/encased_fluid_pipe/block_open",
+        "model": "ironman:block/gold_titanium_encased_pipe_open",
         "x": 90
       },
       "when": {
@@ -46,7 +46,7 @@
     },
     {
       "apply": {
-        "model": "create:block/encased_fluid_pipe/block_open"
+        "model": "ironman:block/gold_titanium_encased_pipe_open"
       },
       "when": {
         "north": "true"
@@ -63,7 +63,7 @@
     },
     {
       "apply": {
-        "model": "create:block/encased_fluid_pipe/block_open",
+        "model": "ironman:block/gold_titanium_encased_pipe_open",
         "y": 180
       },
       "when": {
@@ -81,7 +81,7 @@
     },
     {
       "apply": {
-        "model": "create:block/encased_fluid_pipe/block_open",
+        "model": "ironman:block/gold_titanium_encased_pipe_open",
         "y": 270
       },
       "when": {
@@ -99,7 +99,7 @@
     },
     {
       "apply": {
-        "model": "create:block/encased_fluid_pipe/block_open",
+        "model": "ironman:block/gold_titanium_encased_pipe_open",
         "y": 90
       },
       "when": {

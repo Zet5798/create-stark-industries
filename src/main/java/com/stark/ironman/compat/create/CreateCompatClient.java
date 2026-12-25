@@ -3,6 +3,7 @@ package com.stark.ironman.compat.create;
 import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import com.simibubi.create.content.fluids.pipes.EncasedPipeBlock;
 import com.simibubi.create.content.fluids.pump.PumpRenderer;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
 import com.simibubi.create.content.kinetics.base.OrientedRotatingVisual;
@@ -26,11 +27,12 @@ import com.simibubi.create.content.kinetics.saw.SawVisual;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogCTBehaviour;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogRenderer;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogVisual;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock;
+import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
 import com.simibubi.create.foundation.block.connected.AllCTTypes;
 import com.simibubi.create.foundation.block.connected.CTModel;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
-import com.simibubi.create.foundation.block.connected.SimpleCTBehaviour;
 import com.simibubi.create.foundation.render.AllInstanceTypes;
 import com.stark.ironman.IronManMod;
 import com.stark.ironman.compat.create.ponder.IronManPonderPlugin;
@@ -46,6 +48,7 @@ import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.visual.SimpleDynamicVisual;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
+import net.createmod.catnip.data.Couple;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
 import net.createmod.ponder.foundation.PonderIndex;
@@ -69,6 +72,16 @@ public final class CreateCompatClient {
             AllCTTypes.OMNIDIRECTIONAL,
             IronManMod.id("block/gold_titanium_casing"),
             IronManMod.id("block/gold_titanium_casing_connected")
+    );
+    private static final CTSpriteShiftEntry GOLD_TITANIUM_ENCASED_COGWHEEL_SIDE_CT = CTSpriteShifter.getCT(
+            AllCTTypes.VERTICAL,
+            IronManMod.id("block/gold_titanium_encased_cogwheel_side"),
+            IronManMod.id("block/gold_titanium_encased_cogwheel_side_connected")
+    );
+    private static final CTSpriteShiftEntry GOLD_TITANIUM_ENCASED_COGWHEEL_OTHERSIDE_CT = CTSpriteShifter.getCT(
+            AllCTTypes.HORIZONTAL,
+            IronManMod.id("block/gold_titanium_encased_cogwheel_side"),
+            IronManMod.id("block/gold_titanium_encased_cogwheel_side_connected")
     );
     private static final PartialModel STARK_CRUSHING_WHEEL_PARTIAL =
             PartialModel.of(IronManMod.id("block/stark_crushing_wheel/block"));
@@ -110,7 +123,7 @@ public final class CreateCompatClient {
         var customModels = CreateClient.MODEL_SWAPPER.getCustomBlockModels();
         customModels.register(
                 ModBlocks.GOLD_TITANIUM_CASING.getId(),
-                model -> new CTModel(model, new SimpleCTBehaviour(GOLD_TITANIUM_CASING_CT))
+                model -> new CTModel(model, new EncasedCTBehaviour(GOLD_TITANIUM_CASING_CT))
         );
         customModels.register(
                 CreateCompat.GOLD_TITANIUM_ENCASED_SHAFT.getId(),
@@ -118,7 +131,16 @@ public final class CreateCompatClient {
         );
         customModels.register(
                 CreateCompat.GOLD_TITANIUM_ENCASED_COGWHEEL.getId(),
-                model -> new CTModel(model, new EncasedCogCTBehaviour(GOLD_TITANIUM_CASING_CT))
+                model -> new CTModel(
+                        model,
+                        new EncasedCogCTBehaviour(
+                                GOLD_TITANIUM_CASING_CT,
+                                Couple.create(
+                                        GOLD_TITANIUM_ENCASED_COGWHEEL_SIDE_CT,
+                                        GOLD_TITANIUM_ENCASED_COGWHEEL_OTHERSIDE_CT
+                                )
+                        )
+                )
         );
         customModels.register(
                 CreateCompat.GOLD_TITANIUM_ENCASED_LARGE_COGWHEEL.getId(),
@@ -130,8 +152,40 @@ public final class CreateCompatClient {
         );
     }
 
+    private static void registerCasingConnectivity() {
+        var connectivity = CreateClient.CASING_CONNECTIVITY;
+        connectivity.makeCasing(ModBlocks.GOLD_TITANIUM_CASING.get(), GOLD_TITANIUM_CASING_CT);
+        connectivity.make(
+                CreateCompat.GOLD_TITANIUM_ENCASED_SHAFT.get(),
+                GOLD_TITANIUM_CASING_CT,
+                (state, face) -> face.getAxis() != state.getValue(EncasedShaftBlock.AXIS)
+        );
+        connectivity.make(
+                CreateCompat.GOLD_TITANIUM_ENCASED_COGWHEEL.get(),
+                GOLD_TITANIUM_CASING_CT,
+                (state, face) -> face.getAxis() == state.getValue(EncasedCogwheelBlock.AXIS)
+                        && !state.getValue(face.getAxisDirection() == Direction.AxisDirection.POSITIVE
+                                ? EncasedCogwheelBlock.TOP_SHAFT
+                                : EncasedCogwheelBlock.BOTTOM_SHAFT)
+        );
+        connectivity.make(
+                CreateCompat.GOLD_TITANIUM_ENCASED_LARGE_COGWHEEL.get(),
+                GOLD_TITANIUM_CASING_CT,
+                (state, face) -> face.getAxis() == state.getValue(EncasedCogwheelBlock.AXIS)
+                        && !state.getValue(face.getAxisDirection() == Direction.AxisDirection.POSITIVE
+                                ? EncasedCogwheelBlock.TOP_SHAFT
+                                : EncasedCogwheelBlock.BOTTOM_SHAFT)
+        );
+        connectivity.make(
+                CreateCompat.GOLD_TITANIUM_ENCASED_PIPE.get(),
+                GOLD_TITANIUM_CASING_CT,
+                (state, face) -> !state.getValue(EncasedPipeBlock.FACING_TO_PROPERTY_MAP.get(face))
+        );
+    }
+
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            registerCasingConnectivity();
             PonderIndex.addPlugin(new IronManPonderPlugin());
             registerVisualizers();
         });

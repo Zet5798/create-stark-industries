@@ -139,7 +139,8 @@ public final class CreateCompat {
                 .mapColor(MapColor.GOLD)
                 .requiresCorrectToolForDrops()
                 .strength(5.0F, 8.0F)
-                .sound(SoundType.METAL);
+                .sound(SoundType.METAL)
+                .noOcclusion();
     }
 
     // Stark-themed Create machines (full Create recipe compatibility, ~25% lower SU draw)
