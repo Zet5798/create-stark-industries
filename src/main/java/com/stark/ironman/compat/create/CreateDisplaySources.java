@@ -9,6 +9,8 @@ import com.stark.ironman.block.entity.ArcReactorStationBlockEntity;
 import com.stark.ironman.block.entity.ChargingStationBlockEntity;
 import com.stark.ironman.block.entity.EnergyStorageBlockEntity;
 import com.stark.ironman.block.entity.SuitAssemblyStationBlockEntity;
+import com.stark.ironman.block.entity.SuitGantryPlatformBlockEntity;
+import com.stark.ironman.config.IronManConfig;
 import com.stark.ironman.energy.SuitEnergyHelper;
 import com.stark.ironman.item.armor.IronManArmorItem;
 import com.stark.ironman.registry.ModBlocks;
@@ -39,6 +41,8 @@ public final class CreateDisplaySources {
             DISPLAY_SOURCES.register("reactor_synthesis", ArcReactorDisplaySource::new);
     public static final DeferredHolder<DisplaySource, DisplaySource> SUIT_ASSEMBLY_STATUS =
             DISPLAY_SOURCES.register("suit_assembly_status", SuitAssemblyDisplaySource::new);
+    public static final DeferredHolder<DisplaySource, DisplaySource> GANTRY_STATUS =
+            DISPLAY_SOURCES.register("gantry_status", GantryDisplaySource::new);
 
     private CreateDisplaySources() {
     }
@@ -54,6 +58,7 @@ public final class CreateDisplaySources {
         DisplaySource.BY_BLOCK.add(CreateCompat.KINETIC_DYNAMO.get(), ENERGY_BUFFER.get());
         DisplaySource.BY_BLOCK.add(ModBlocks.ARC_REACTOR_STATION.get(), REACTOR_SYNTHESIS.get());
         DisplaySource.BY_BLOCK.add(ModBlocks.SUIT_ASSEMBLY_STATION.get(), SUIT_ASSEMBLY_STATUS.get());
+        DisplaySource.BY_BLOCK.add(ModBlocks.SUIT_GANTRY_PLATFORM.get(), GANTRY_STATUS.get());
     }
 
     private static String formatFe(int fe) {
@@ -158,6 +163,71 @@ public final class CreateDisplaySources {
             String line2 = "FE " + formatFe(station.getEnergyStorage().getEnergyStored())
                     + " | Cool " + station.getCoolantAmount() + "mB";
             return lines(stats, line1, line2);
+        }
+    }
+
+    private static final class GantryDisplaySource extends DisplaySource {
+        @Override
+        public int getPassiveRefreshTicks() {
+            // The shortest stage (locking) lasts 10 ticks. Create normally waits 100.
+            return 5;
+        }
+
+        @Override
+        public List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats) {
+            if (!context.level().isLoaded(context.getSourcePos())
+                    || !(context.getSourceBlockEntity() instanceof SuitGantryPlatformBlockEntity gantry)) {
+                return EMPTY;
+            }
+
+            int width = Math.max(1, stats.maxColumns());
+            int stored = gantry.getEnergyStorage().getEnergyStored();
+            String power = "FE " + formatFe(stored);
+            if (power.length() > width) {
+                // Keep the unit on narrow boards. A clipped "250.0k" would read as "250.0".
+                String amount = stored >= 1000 ? stored / 1000 + "k" : Integer.toString(stored);
+                power = amount.length() + 3 <= width ? "FE " + amount : amount;
+            }
+            var phase = gantry.getPhase();
+            if (phase != SuitGantryPlatformBlockEntity.Phase.IDLE) {
+                String action = gantry.isStripMode() ? "Stripping" : "Equipping";
+                String stage = titleCase(phase.name());
+                String status = action + " - " + stage;
+                if (status.length() > width) {
+                    status = (gantry.isStripMode() ? "Strip " : "Equip ") + stage;
+                }
+                if (status.length() > width) {
+                    status = (gantry.isStripMode() ? "-" : "+") + stage.substring(0, Math.min(stage.length(), width - 1));
+                }
+                // Energy was charged at lock time, so use the actual speed of this cycle.
+                return lines(stats, status, gantry.isBackupSlowMode() ? slowLabel(width) : power);
+            }
+
+            var supply = gantry.previewSupply();
+            if (supply.pieces() == 0) {
+                return lines(stats, width < 5 ? "None" : "Empty", power);
+            }
+            String origin = supply.bay() == null ? "Local" : titleCase(supply.bay().getName());
+            String count = supply.pieces() + "/4";
+            String source = origin + " " + count;
+            if (source.length() > width) {
+                source = origin.charAt(0) + (width < 5 ? "" : " ") + count;
+            }
+            if (stored < IronManConfig.getGantryEnergyCost()) {
+                String warning = IronManConfig.allowGantryBackupUnpowered()
+                        ? slowLabel(width) : (width < 6 ? "Low" : width < 11 ? "Low FE" : "Needs power");
+                return lines(stats, warning, source);
+            }
+            String ready = "Ready - " + source;
+            return lines(stats, ready.length() > width ? source : ready, power);
+        }
+
+        private static String slowLabel(int width) {
+            return width < 6 ? "Slow" : width < 11 ? "Backup" : "Slow backup";
+        }
+
+        private static String titleCase(String name) {
+            return Character.toUpperCase(name.charAt(0)) + name.substring(1).toLowerCase(Locale.ROOT);
         }
     }
 

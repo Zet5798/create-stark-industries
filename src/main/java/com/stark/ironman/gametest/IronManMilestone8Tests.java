@@ -7,6 +7,7 @@ import com.stark.ironman.block.entity.ChargingStationBlockEntity;
 import com.stark.ironman.block.entity.HoloTableBlockEntity;
 import com.stark.ironman.block.entity.SuitAssemblyStationBlockEntity;
 import com.stark.ironman.compat.jei.IronManJeiRecipes;
+import com.stark.ironman.config.IronManConfig;
 import com.stark.ironman.energy.SuitEnergyHelper;
 import com.stark.ironman.entity.VeronicaPodEntity;
 import com.stark.ironman.item.SuitBlueprintItem;
@@ -417,6 +418,55 @@ public class IronManMilestone8Tests {
             com.stark.ironman.compat.create.CreateGameTestHelper.verifyPonderSchematicsLoad(helper);
             return;
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ponderWorkshopExamplesMatchGameplay(GameTestHelper helper) {
+        if (IronManMod.isCreateLoaded()) {
+            com.stark.ironman.compat.create.CreateGameTestHelper.verifyWorkshopExamples(helper);
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void ponderRemoteRejectsStageTwoThenDispatchesStageThree(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.CHARGING_STATION.get());
+        var bay = (ChargingStationBlockEntity) helper.getBlockEntity(pos);
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var remote = new ItemStack(ModItems.SUIT_REMOTE.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, remote);
+        int cost = IronManConfig.getSuitDispatchEnergyCost();
+        for (int i = 0; i < 100 && bay.getEnergyStorage().getEnergyStored() < cost; i++) {
+            bay.getEnergyStorage().receiveEnergy(cost, false);
+        }
+        int before = bay.getEnergyStorage().getEnergyStored();
+        helper.assertTrue(before >= cost, "Demo bay must have enough energy to dispatch");
+        var inventory = bay.getInventory();
+        inventory.setStackInSlot(ChargingStationBlockEntity.SLOT_CHEST, ModItems.POWERED_CHESTPLATE.get().getDefaultInstance());
+        BlockPos target = bay.getBlockPos();
+        player.setShiftKeyDown(true);
+        var hit = new BlockHitResult(Vec3.atCenterOf(target), Direction.UP, target, false);
+        var link = remote.getItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+        helper.assertTrue(link.consumesAction() && player.getUUID().equals(bay.getOwnerUuid()),
+                "Sneak-click must link and claim an unowned bay");
+        player.setShiftKeyDown(false);
+        var rejected = remote.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(!rejected.getResult().consumesAction()
+                        && inventory.getStackInSlot(ChargingStationBlockEntity.SLOT_CHEST).is(ModItems.POWERED_CHESTPLATE.get())
+                        && bay.getEnergyStorage().getEnergyStored() == before,
+                "A powered Stage 2 call must leave the armor and FE in the station");
+
+        player.getCooldowns().removeCooldown(remote.getItem());
+        inventory.setStackInSlot(ChargingStationBlockEntity.SLOT_CHEST, ModItems.ADVANCED_CHESTPLATE.get().getDefaultInstance());
+        var dispatched = remote.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(dispatched.getResult().consumesAction()
+                        && player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.ADVANCED_CHESTPLATE.get())
+                        && inventory.getStackInSlot(ChargingStationBlockEntity.SLOT_CHEST).isEmpty()
+                        && bay.getEnergyStorage().getEnergyStored() == before - cost,
+                "The same linked bay must dispatch Stage 3 and pay the configured FE cost once");
         helper.succeed();
     }
 
@@ -1974,7 +2024,16 @@ public class IronManMilestone8Tests {
         var gantry = (com.stark.ironman.block.entity.SuitGantryPlatformBlockEntity) level.getBlockEntity(gantryAbs);
         helper.assertTrue(gantry != null, "SuitGantryPlatformBlockEntity must exist");
         gantry.setOwnerUuid(owner.getUUID());
-        gantry.getEnergyStorage().receiveEnergy(10_000, false);
+        // Each scenario must work with backup disabled, including the final return.
+        Runnable chargeForTwoCycles = () -> {
+            var buffer = gantry.getEnergyStorage();
+            int target = 2 * IronManConfig.getGantryEnergyCost();
+            while (buffer.getEnergyStored() < target) {
+                helper.assertTrue(buffer.receiveEnergy(target - buffer.getEnergyStored(), false) > 0,
+                        "Could not charge gantry for the test");
+            }
+        };
+        chargeForTwoCycles.run();
 
         // Load a full 4-piece Mark III suit into the gantry buffer
         gantry.getInventory().setStackInSlot(com.stark.ironman.block.entity.SuitGantryPlatformBlockEntity.SLOT_HEAD,
@@ -2049,6 +2108,7 @@ public class IronManMilestone8Tests {
                 "Player armor slots must be empty after strip (no dupes)");
 
         // 4. Walk-off mid-sequence aborts cleanly and preserves remaining pieces
+        chargeForTwoCycles.run();
         owner.setShiftKeyDown(false);
         helper.assertTrue(gantry.tryStartSequence(level, owner, false),
                 "Owner must start second equip sequence for abort test");
@@ -2093,6 +2153,7 @@ public class IronManMilestone8Tests {
                 "Curse of Binding helmet and gantry piece must both remain untouched");
 
         // 6. Adjacent ChargingStation linking: cycle bays, pull from selected bay, return on strip
+        chargeForTwoCycles.run();
         owner.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
         gantry.getInventory().setStackInSlot(com.stark.ironman.block.entity.SuitGantryPlatformBlockEntity.SLOT_HEAD,
                 ItemStack.EMPTY);

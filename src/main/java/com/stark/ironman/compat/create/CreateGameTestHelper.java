@@ -8,7 +8,9 @@ import com.simibubi.create.content.equipment.wrench.WrenchItem;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlock;
 import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.stark.ironman.IronManMod;
+import com.stark.ironman.block.entity.ArcReactorStationBlockEntity;
 import com.stark.ironman.block.entity.ChargingStationBlockEntity;
+import com.stark.ironman.compat.create.ponder.WorkshopExamples;
 import com.stark.ironman.registry.ModBlocks;
 import com.stark.ironman.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -88,6 +90,9 @@ public final class CreateGameTestHelper {
         List<String> files = List.of(
                 "kinetic_dynamo.nbt",
                 "charging_station.nbt",
+                "suit_remote.nbt",
+                "suit_gantry_platform.nbt",
+                "programmable_nanomaterial.nbt",
                 "arc_reactor_station.nbt",
                 "suit_assembly_station.nbt",
                 "sequenced_assembly.nbt",
@@ -134,6 +139,7 @@ public final class CreateGameTestHelper {
                 helper.assertTrue(template.getSize().getX() > 0, "Invalid schematic dimensions: " + name);
                 ListTag blocks = nbt.getList("blocks", Tag.TAG_COMPOUND);
                 helper.assertTrue(!blocks.isEmpty(), "Empty block list in schematic: " + name);
+                boolean displayController = false;
                 for (int i = 0; i < blocks.size(); i++) {
                     CompoundTag blk = blocks.getCompound(i);
                     int stateIdx = blk.getInt("state");
@@ -141,11 +147,59 @@ public final class CreateGameTestHelper {
                             stateIdx >= 0 && stateIdx < palette.size(),
                             "Out-of-bounds palette index " + stateIdx + " in Ponder schematic " + name
                     );
+                    // Create needs initialized flap cycles before Ponder can animate board text.
+                    if ("create:display_board".equals(palette.getCompound(stateIdx).getString("Name"))) {
+                        CompoundTag board = blk.getCompound("nbt");
+                        if (board.getBoolean("Controller")) {
+                            displayController = true;
+                            for (int row = 0; row < 2; row++) {
+                                ListTag sections = board.getCompound("Display" + row).getList("Sections", Tag.TAG_COMPOUND);
+                                helper.assertTrue(!sections.isEmpty() && !sections.getCompound(0).getString("Cycle").isEmpty(),
+                                        "Missing flap cycle for display row " + row + " in " + name);
+                            }
+                        }
+                    }
+                }
+                if (name.equals("robotic_gantry.nbt")) {
+                    helper.assertTrue(displayController, "The assembly tutorial needs a Display Board controller");
                 }
             } catch (Exception e) {
                 helper.fail("Failed loading Ponder schematic " + name + ": " + e.getMessage());
                 return;
             }
+        }
+        helper.succeed();
+    }
+
+    public static void verifyWorkshopExamples(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var press = WorkshopExamples.PLATING;
+        var recipe = level.getRecipeManager().byKey(IronManMod.id("create/pressing/armor_plating"))
+                .orElseThrow().value();
+        helper.assertTrue(recipe.getType() == com.simibubi.create.AllRecipeTypes.PRESSING.getType()
+                        && recipe.getIngredients().size() == 1
+                        && recipe.getIngredients().getFirst().test(new ItemStack(press.input())),
+                "Ponder press input must match the loaded pressing recipe");
+        ItemStack result = recipe.getResultItem(level.registryAccess());
+        helper.assertTrue(result.is(press.output().asItem()) && result.getCount() == 1,
+                "Ponder press output must match the loaded pressing recipe");
+
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, ModBlocks.ARC_REACTOR_STATION.get());
+        var station = (ArcReactorStationBlockEntity) helper.getBlockEntity(pos);
+        ItemStack previous = ItemStack.EMPTY;
+        for (var example : List.of(WorkshopExamples.MK_I, WorkshopExamples.MK_II)) {
+            example.load(station);
+            if (!previous.isEmpty()) {
+                helper.assertTrue(previous.is(example.core().asItem()), "Mk II must reuse the Mk I result");
+                station.getInventory().setStackInSlot(ArcReactorStationBlockEntity.SLOT_CORE, previous);
+            }
+            for (int tick = 0; tick < ArcReactorStationBlockEntity.ASSEMBLY_TIME; tick++) {
+                station.getEnergyStorage().receiveEnergy(4000, false);
+                ArcReactorStationBlockEntity.serverTick(level, station.getBlockPos(), station.getBlockState(), station);
+            }
+            previous = station.getInventory().extractItem(ArcReactorStationBlockEntity.SLOT_OUTPUT, 1, false);
+            helper.assertTrue(previous.is(example.output().asItem()), "Station did not produce " + example.output());
         }
         helper.succeed();
     }

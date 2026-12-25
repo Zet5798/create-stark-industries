@@ -1,7 +1,6 @@
 package com.stark.ironman.compat.create.ponder;
 
-import com.simibubi.create.AllItems;
-import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.mechanicalArm.ArmBlockEntity;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity;
 import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
@@ -15,8 +14,12 @@ import com.stark.ironman.block.entity.ArcReactorStationBlockEntity;
 import com.stark.ironman.block.entity.ArmorStationBlockEntity;
 import com.stark.ironman.block.entity.ChargingStationBlockEntity;
 import com.stark.ironman.block.entity.SuitAssemblyStationBlockEntity;
+import com.stark.ironman.block.entity.SuitGantryPlatformBlockEntity;
+import com.stark.ironman.block.entity.SuitGantryPlatformBlockEntity.Phase;
+import com.stark.ironman.compat.create.CreateCompat;
 import com.stark.ironman.item.armor.IronManArmorItem;
 import com.stark.ironman.item.armor.IronManSuitTier;
+import com.stark.ironman.registry.ModBlocks;
 import com.stark.ironman.registry.ModItems;
 import com.stark.ironman.suit.HelmetStyle;
 import com.stark.ironman.suit.SuitColorPreset;
@@ -24,16 +27,26 @@ import com.stark.ironman.suit.SuitCustomizationHelper;
 import com.stark.ironman.suit.SuitUpgradeType;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.EntityElement;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+
+import java.util.List;
 
 /**
  * Interactive 3D Ponder storyboards for Iron Man workstations, Hall of Armor displays,
@@ -104,11 +117,9 @@ public final class IronManPonderScenes {
                 .attachKeyFrame();
         scene.idle(80);
 
-        scene.overlay().showControls(util.vector().blockSurface(dynamoPos, Direction.EAST), Pointing.RIGHT, 45)
-                .rightClick()
-                .withItem(AllItems.WRENCH.asStack());
+        encaseShaft(scene, util, shaftPos, -32);
         scene.overlay().showText(65)
-                .text("Couple shafts or Gold-Titanium Encased Shafts to the rear socket, or use a Wrench to rotate and pick up.")
+                .text("Connect a shaft to the rear socket. Right-click it with a Gold-Titanium Casing to enclose it.")
                 .pointAt(util.vector().blockSurface(shaftPos, Direction.NORTH))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -178,7 +189,7 @@ public final class IronManPonderScenes {
         scene.idle(12);
 
         scene.overlay().showText(70)
-                .text("Power the Charging Station from a Capacitor Bank, Kinetic Dynamo, direct rear/bottom Shaft, or fuel cells.")
+                .text("Place a charged Capacitor Bank beside the Charging Station to supply FE.")
                 .pointAt(util.vector().topOf(bankPos))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -192,7 +203,7 @@ public final class IronManPonderScenes {
                         ModItems.POWERED_LEGGINGS.get(),
                         ModItems.POWERED_BOOTS.get(),
                         SuitColorPreset.CLASSIC));
-        scene.overlay().showControls(util.vector().topOf(chargingPos), Pointing.DOWN, 45)
+        scene.overlay().showControls(util.vector().topOf(chargingPos).add(0, 1.65, 0), Pointing.DOWN, 45)
                 .rightClick()
                 .whileSneaking();
         scene.effects().emitParticles(
@@ -203,18 +214,17 @@ public final class IronManPonderScenes {
         );
         scene.overlay().showText(75)
                 .colored(PonderPalette.BLUE)
-                .text("Sneak + Right-Click to quick-dock or suit up into the full 3D Hall of Armor display, or stand nearby for wireless charging.")
+                .text("Sneak-right-click with an empty hand to dock Mark III. Repeat to put it back on.")
                 .pointAt(util.vector().topOf(chargingPos))
                 .placeNearTarget()
                 .attachKeyFrame();
         scene.idle(85);
 
-        scene.overlay().showControls(util.vector().topOf(chargingPos), Pointing.DOWN, 45)
-                .rightClick()
+        scene.overlay().showControls(util.vector().topOf(chargingPos).add(0, 1.65, 0), Pointing.DOWN, 45)
                 .withItem(ModItems.REACTOR_CAPACITY_UPGRADE.get().getDefaultInstance());
         scene.overlay().showText(70)
                 .colored(PonderPalette.GREEN)
-                .text("Install Arc Reactors and Reactor Upgrade Modules to expand chestplate FE storage and generation.")
+                .text("Open the station. Use the upgrade/fuel slot to install a reactor in the chestplate, then add a capacity upgrade.")
                 .pointAt(util.vector().topOf(chargingPos))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -227,7 +237,7 @@ public final class IronManPonderScenes {
                 45
         );
         scene.overlay().showText(70)
-                .text("Surplus FE transfers directly into neighboring stations, and linked Suit Remotes recall your docked suit anywhere.")
+                .text("Surplus FE can power an adjacent Arc Reactor Station or Suit Assembly Station.")
                 .pointAt(util.vector().topOf(reactorPos))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -266,37 +276,48 @@ public final class IronManPonderScenes {
                 .attachKeyFrame();
         scene.idle(80);
 
-        scene.world().modifyBlockEntity(reactorPos, ArcReactorStationBlockEntity.class, be -> {
-            be.getInventory().setStackInSlot(ArcReactorStationBlockEntity.SLOT_CORE, ModItems.ARC_REACTOR_COMPONENT.get().getDefaultInstance());
-            be.getInventory().setStackInSlot(ArcReactorStationBlockEntity.SLOT_CATALYST, ModItems.MICROPROCESSOR.get().getDefaultInstance());
-            be.getInventory().setStackInSlot(ArcReactorStationBlockEntity.SLOT_CRYSTAL, ModItems.ENERGY_CRYSTAL.get().getDefaultInstance());
-        });
-        scene.world().modifyBlock(reactorPos, s -> s.setValue(ArcReactorStationBlock.ACTIVE, true), false);
-        scene.effects().emitParticles(
-                util.vector().centerOf(reactorPos),
-                scene.effects().simpleParticleEmitter(ParticleTypes.ELECTRIC_SPARK, new Vec3(0, 0.05, 0)),
-                2.0F,
-                35
-        );
-        scene.overlay().showText(70)
-                .colored(PonderPalette.BLUE)
-                .text("Combine Core Components + Catalyst (Microprocessor / Stabilizer) + Energy Crystal to forge an Arc Reactor.")
-                .pointAt(util.vector().topOf(reactorPos))
-                .placeNearTarget()
-                .attachKeyFrame();
-        scene.idle(80);
+        scene.overlay().showText(95)
+                .text("Load an Arc Reactor Core Component, a Stark Microprocessor and an Arc Energy Crystal.")
+                .pointAt(util.vector().centerOf(reactorPos)).placeNearTarget().attachKeyFrame();
+        synthesize(scene, util, reactorPos, depotPos, WorkshopExamples.MK_I);
+        scene.overlay().showText(65).colored(PonderPalette.GREEN)
+                .text("Collect the Arc Reactor (Mk I). Keep it for the next step.")
+                .pointAt(util.vector().topOf(depotPos)).placeNearTarget().attachKeyFrame();
+        scene.idle(75);
 
-        scene.world().modifyBlock(reactorPos, s -> s.setValue(ArcReactorStationBlock.ACTIVE, false), false);
-        scene.world().flapFunnel(funnelPos, true);
-        scene.world().createItemOnBeltLike(depotPos, Direction.EAST, ModItems.ADVANCED_ARC_REACTOR.get().getDefaultInstance());
-        scene.effects().indicateSuccess(depotPos);
-        scene.overlay().showText(75)
-                .colored(PonderPalette.GREEN)
-                .text("Upgrade a Mk I Core with a Nether Star + High-Capacity Cell for Mk II, and extract finished Reactors via Brass Funnels.")
-                .pointAt(util.vector().topOf(depotPos))
-                .placeNearTarget()
-                .attachKeyFrame();
-        scene.idle(85);
+        scene.world().removeItemsFromBelt(depotPos);
+        scene.overlay().showText(95)
+                .text("Put the Mk I back in the core slot. Add a Nether Star and a High-Capacity Energy Cell.")
+                .pointAt(util.vector().centerOf(reactorPos)).placeNearTarget().attachKeyFrame();
+        synthesize(scene, util, reactorPos, depotPos, WorkshopExamples.MK_II);
+        scene.overlay().showText(70).colored(PonderPalette.GREEN)
+                .text("The second synthesis produces a New Element Arc Reactor (Mk II).")
+                .pointAt(util.vector().topOf(depotPos)).placeNearTarget().attachKeyFrame();
+        scene.idle(80);
+    }
+
+    private static void synthesize(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos station,
+                                   BlockPos depot, WorkshopExamples.Reactor recipe) {
+        for (ItemLike input : List.of(recipe.core(), recipe.catalyst(), recipe.crystal())) {
+            scene.overlay().showControls(util.vector().topOf(station), Pointing.DOWN, 26)
+                    .withItem(new ItemStack(input));
+            scene.idle(30);
+        }
+        scene.world().modifyBlockEntity(station, ArcReactorStationBlockEntity.class, recipe::load);
+        scene.world().modifyBlock(station, s -> s.setValue(ArcReactorStationBlock.ACTIVE, true), false);
+        scene.effects().emitParticles(util.vector().topOf(station),
+                scene.effects().simpleParticleEmitter(ParticleTypes.ELECTRIC_SPARK, new Vec3(0, 0.05, 0)), 1.5F, 30);
+        scene.idle(35);
+        scene.world().modifyBlockEntity(station, ArcReactorStationBlockEntity.class, be -> {
+            for (int slot = 0; slot < ArcReactorStationBlockEntity.SLOT_OUTPUT; slot++) {
+                be.getInventory().setStackInSlot(slot, ItemStack.EMPTY);
+            }
+        });
+        scene.world().modifyBlock(station, s -> s.setValue(ArcReactorStationBlock.ACTIVE, false), false);
+        scene.world().flapFunnel(depot.above(), true);
+        scene.world().createItemOnBeltLike(depot, Direction.EAST, new ItemStack(recipe.output()));
+        scene.effects().indicateSuccess(depot);
+        scene.idle(10);
     }
 
     public static void suitAssemblyStation(SceneBuilder builder, SceneBuildingUtil util) {
@@ -339,7 +360,7 @@ public final class IronManPonderScenes {
         );
         scene.overlay().showText(75)
                 .colored(PonderPalette.GREEN)
-                .text("Insert a matching reusable Blueprint to switch calibration to cyan (0% defect risk and 25% lower FE cost).")
+                .text("Insert the matching reusable Blueprint. Cyan means no defects and a quarter less FE used.")
                 .pointAt(util.vector().topOf(assemblyPos))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -372,115 +393,109 @@ public final class IronManPonderScenes {
 
     public static void sequencedAssembly(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("sequenced_assembly", "Automated Suit Fabrication via Sequenced Assembly");
+        scene.title("sequenced_assembly", "Mark III Chestplate");
+        showAssemblyLine(scene, util);
+        BlockPos first = util.grid().at(1, 1, 2);
+        BlockPos last = util.grid().at(4, 1, 2);
+        scene.world().createItemOnBeltLike(first, Direction.UP, new ItemStack(ModItems.MARK_II_CHESTPLATE.get()));
+        scene.overlay().showText(85)
+                .text("An alternative to the Suit Assembly Station starts with a Mark II Titanium Chestplate on a Depot.")
+                .pointAt(util.vector().topOf(first)).placeNearTarget().attachKeyFrame();
+        scene.idle(95);
+        scene.overlay().showText(115)
+                .text("Move it between Depots. Deploy Gold-Titanium Armor Plating, a Mk I Arc Reactor and a Repulsor Emitter Core.")
+                .pointAt(util.vector().topOf(first)).placeNearTarget().attachKeyFrame();
+        assemblyPass(scene, util, ModItems.MARK_II_CHESTPLATE,
+                ModItems.ADVANCED_ARMOR_PLATING, ModItems.ARC_REACTOR, ModItems.REPULSOR_COMPONENT);
+        finishAssembly(scene, last, new ItemStack(ModItems.POWERED_CHESTPLATE.get()));
+        scene.overlay().showText(70).colored(PonderPalette.GREEN)
+                .text("Press once to finish the Mark III Powered Iron Armor Chestplate.")
+                .pointAt(util.vector().topOf(last)).placeNearTarget().attachKeyFrame();
+        scene.idle(80);
+    }
+
+    public static void programmableNanomaterial(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("programmable_nanomaterial", "Programmable Nanomaterial");
+        showAssemblyLine(scene, util);
+        BlockPos first = util.grid().at(1, 1, 2);
+        BlockPos last = util.grid().at(4, 1, 2);
+        scene.world().createItemOnBeltLike(first, Direction.UP, new ItemStack(ModItems.TITANIUM_ALLOY_INGOT.get()));
+        scene.overlay().showText(80)
+                .text("Start with one Titanium Alloy Ingot. Power three Deployers and a Press, each two blocks above a Depot.")
+                .pointAt(util.vector().topOf(first)).placeNearTarget().attachKeyFrame();
+        scene.idle(90);
+        scene.overlay().showText(120)
+                .text("Pass 1 of 2. Move the ingot along the line. Apply a Cobalt Ingot, Lithium Dust and an Arc Energy Crystal, then press.")
+                .pointAt(util.vector().topOf(first)).placeNearTarget().attachKeyFrame();
+        nanoPass(scene, util);
+        scene.idle(20);
+        scene.overlay().showLine(PonderPalette.BLUE, util.vector().topOf(last), util.vector().topOf(first), 40);
+        scene.overlay().showText(120).colored(PonderPalette.BLUE)
+                .text("Pass 2 of 2. Return the unfinished ingot to the first Depot. Repeat all three applications and press again.")
+                .pointAt(util.vector().topOf(first)).placeNearTarget().attachKeyFrame();
+        scene.idle(20);
+        scene.world().removeItemsFromBelt(last);
+        scene.world().createItemOnBeltLike(first, Direction.UP, new ItemStack(ModItems.TITANIUM_ALLOY_INGOT.get()));
+        nanoPass(scene, util);
+        finishAssembly(scene, last, new ItemStack(ModItems.PROGRAMMABLE_NANOMATERIAL.get(), 2));
+        scene.overlay().showText(100).colored(PonderPalette.GREEN)
+                .text("Expect 2 Programmable Nanomaterial in 85 percent of runs. The other 15 percent yield 1 Defective Nanomaterial Clump.")
+                .pointAt(util.vector().topOf(last)).placeNearTarget().attachKeyFrame();
+        scene.idle(110);
+    }
+
+    private static void nanoPass(CreateSceneBuilder scene, SceneBuildingUtil util) {
+        assemblyPass(scene, util, ModItems.TITANIUM_ALLOY_INGOT,
+                ModItems.COBALT_INGOT, ModItems.LITHIUM_DUST, ModItems.ENERGY_CRYSTAL);
+    }
+
+    private static void showAssemblyLine(CreateSceneBuilder scene, SceneBuildingUtil util) {
         scene.configureBasePlate(0, 0, 7);
+        scene.scaleSceneView(0.85F);
+        scene.setSceneOffsetY(-0.65F);
         scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(5);
-
-        BlockPos beltStart = util.grid().at(0, 1, 2);
-        BlockPos beltEnd = util.grid().at(5, 1, 2);
-        BlockPos deployer1 = util.grid().at(1, 3, 2);
-        BlockPos deployer2 = util.grid().at(2, 3, 2);
-        BlockPos deployer3 = util.grid().at(3, 3, 2);
-        BlockPos pressPos = util.grid().at(4, 3, 2);
-        BlockPos funnelPos = util.grid().at(5, 2, 2);
-        BlockPos motorPos = util.grid().at(3, 1, 4);
-
-        for (int x = 0; x <= 5; x++) {
-            scene.world().modifyBlockEntity(util.grid().at(x, 1, 2), BeltBlockEntity.class, be -> be.setController(beltStart));
-        }
-
-        scene.world().showSection(util.select().fromTo(beltStart, beltEnd), Direction.DOWN);
-        scene.world().showSection(util.select().fromTo(util.grid().at(6, 1, 2), util.grid().at(6, 2, 2)), Direction.WEST);
-        scene.world().showSection(
-                util.select().fromTo(util.grid().at(1, 1, 3), util.grid().at(4, 3, 3)).add(util.select().position(motorPos)),
-                Direction.NORTH
-        );
+        scene.world().showSection(util.select().layer(1), Direction.DOWN);
         scene.idle(8);
-        scene.world().showSection(util.select().fromTo(deployer1, pressPos).add(util.select().position(funnelPos)), Direction.DOWN);
+        scene.world().showSection(util.select().layer(3), Direction.DOWN);
+        for (int x = 1; x <= 4; x++) {
+            scene.world().setKineticSpeed(util.select().fromTo(x, 3, 2, x, 3, 4), x % 2 == 0 ? 64 : -64);
+        }
+        scene.idle(15);
+    }
 
-        scene.world().setKineticSpeed(util.select().position(motorPos), -32.0F);
-        scene.world().setKineticSpeed(util.select().fromTo(beltStart, beltEnd), -32.0F);
-        scene.world().setKineticSpeed(util.select().position(util.grid().at(3, 1, 3)), -32.0F);
-        scene.world().setKineticSpeed(util.select().position(util.grid().at(3, 2, 3)), 32.0F);
-        scene.world().setKineticSpeed(util.select().position(util.grid().at(3, 3, 3)), -32.0F);
-        scene.world().setKineticSpeed(util.select().position(deployer3), -32.0F);
-        scene.world().setKineticSpeed(util.select().position(util.grid().at(2, 3, 3)), 32.0F);
-        scene.world().setKineticSpeed(util.select().position(deployer2), 32.0F);
-        scene.world().setKineticSpeed(util.select().position(util.grid().at(1, 3, 3)), -32.0F);
-        scene.world().setKineticSpeed(util.select().position(deployer1), -32.0F);
-        scene.world().setKineticSpeed(util.select().position(util.grid().at(4, 3, 3)), 32.0F);
-        scene.world().setKineticSpeed(util.select().position(pressPos), 32.0F);
-        scene.idle(12);
+    private static void assemblyPass(CreateSceneBuilder scene, SceneBuildingUtil util, ItemLike workpiece,
+                                     ItemLike first, ItemLike second, ItemLike third) {
+        BlockPos depot = util.grid().at(1, 1, 2);
+        for (ItemLike input : List.of(first, second, third)) {
+            BlockPos deployer = depot.above(2);
+            scene.overlay().showControls(util.vector().topOf(deployer), Pointing.DOWN, 35)
+                    .withItem(new ItemStack(input));
+            scene.idle(12);
+            scene.world().moveDeployer(deployer, 1, 12);
+            scene.idle(13);
+            scene.world().moveDeployer(deployer, -1, 12);
+            scene.idle(15);
+            scene.world().removeItemsFromBelt(depot);
+            depot = depot.east();
+            scene.world().createItemOnBeltLike(depot, Direction.UP, new ItemStack(workpiece));
+            scene.idle(6);
+        }
+        press(scene, depot.above(2));
+    }
 
-        scene.overlay().showText(70)
-                .text("Suit upgrades can also be automated hands-free via Sequenced Assembly using Stark Deployers and a Stark Press.")
-                .pointAt(util.vector().topOf(deployer1))
-                .placeNearTarget()
-                .attachKeyFrame();
-        scene.idle(40);
-
-        var beltItem = scene.world().createItemOnBelt(
-                beltStart,
-                Direction.WEST,
-                ModItems.MARK_II_CHESTPLATE.get().getDefaultInstance()
-        );
-        scene.idle(24);
-
-        // Step 1: Advanced Armor Plating
-        scene.world().stallBeltItem(beltItem, true);
-        scene.overlay().showControls(util.vector().centerOf(deployer1), Pointing.UP, 30)
-                .withItem(ModItems.ADVANCED_ARMOR_PLATING.get().getDefaultInstance());
-        scene.world().moveDeployer(deployer1, 1.0F, 16);
-        scene.idle(18);
-        scene.world().moveDeployer(deployer1, -1.0F, 12);
-        scene.world().stallBeltItem(beltItem, false);
-        scene.idle(16);
-
-        // Step 2: Arc Reactor
-        scene.world().stallBeltItem(beltItem, true);
-        scene.overlay().showControls(util.vector().centerOf(deployer2), Pointing.UP, 30)
-                .withItem(ModItems.ARC_REACTOR.get().getDefaultInstance());
-        scene.world().moveDeployer(deployer2, 1.0F, 16);
-        scene.idle(18);
-        scene.world().moveDeployer(deployer2, -1.0F, 12);
-        scene.world().stallBeltItem(beltItem, false);
-        scene.idle(16);
-
-        // Step 3: Repulsor Component
-        scene.world().stallBeltItem(beltItem, true);
-        scene.overlay().showControls(util.vector().centerOf(deployer3), Pointing.UP, 30)
-                .withItem(ModItems.REPULSOR_COMPONENT.get().getDefaultInstance());
-        scene.world().moveDeployer(deployer3, 1.0F, 16);
-        scene.idle(18);
-        scene.world().moveDeployer(deployer3, -1.0F, 12);
-        scene.overlay().showText(70)
-                .colored(PonderPalette.BLUE)
-                .text("Deploy Advanced Plating, an Arc Reactor, and a Repulsor Component in exact sequence along the Belt.")
-                .pointAt(util.vector().topOf(deployer3))
-                .placeNearTarget()
-                .attachKeyFrame();
-        scene.world().stallBeltItem(beltItem, false);
-        scene.idle(24);
-
-        // Step 4: Pressing & Funnel Output
-        scene.world().stallBeltItem(beltItem, true);
-        scene.world().modifyBlockEntity(pressPos, MechanicalPressBlockEntity.class,
+    private static void press(CreateSceneBuilder scene, BlockPos press) {
+        scene.world().modifyBlockEntity(press, MechanicalPressBlockEntity.class,
                 be -> be.getPressingBehaviour().start(PressingBehaviour.Mode.BELT));
-        scene.idle(16);
-        scene.world().changeBeltItemTo(beltItem, new ItemStack(ModItems.POWERED_CHESTPLATE.get()));
-        scene.effects().indicateSuccess(util.grid().at(4, 1, 2));
-        scene.world().stallBeltItem(beltItem, false);
-        scene.idle(24);
-        scene.world().flapFunnel(funnelPos, false);
+        scene.idle(16); // At 64 RPM the head meets the workpiece after 15 ticks.
+    }
 
-        scene.overlay().showText(70)
-                .colored(PonderPalette.GREEN)
-                .text("A Press pass completes the upgrade before storing it cleanly. Check JEI (press R or U) for all 48 sequences.")
-                .pointAt(util.vector().topOf(funnelPos))
-                .placeNearTarget()
-                .attachKeyFrame();
-        scene.idle(80);
+    private static void finishAssembly(CreateSceneBuilder scene, BlockPos depot, ItemStack result) {
+        scene.world().removeItemsFromBelt(depot);
+        scene.world().createItemOnBeltLike(depot, Direction.UP, result);
+        scene.idle(16);
+        scene.effects().indicateSuccess(depot);
     }
 
     public static void armorStation(SceneBuilder builder, SceneBuildingUtil util) {
@@ -554,7 +569,7 @@ public final class IronManPonderScenes {
 
     public static void roboticGantry(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("robotic_gantry", "Hands-Free Mechanical Arm & Shaft-Driven Assembly");
+        scene.title("robotic_gantry", "Automating Suit Assembly");
         scene.configureBasePlate(0, 0, 7);
         scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(5);
@@ -568,24 +583,34 @@ public final class IronManPonderScenes {
         BlockPos deployerPos = util.grid().at(3, 3, 2);
         BlockPos motorDeployerPos = util.grid().at(3, 3, 3);
         BlockPos linkPos = util.grid().at(4, 1, 2);
-        BlockPos boardBottom = util.grid().at(5, 1, 2);
-        BlockPos boardTop = util.grid().at(5, 2, 2);
+        BlockPos boardTop = util.grid().at(6, 2, 2);
 
-        scene.world().showSection(util.select().fromTo(depotCore, motorShaftPos).add(util.select().fromTo(linkPos, boardTop)), Direction.DOWN);
-        scene.world().showSection(util.select().fromTo(deployerPos, motorDeployerPos), Direction.DOWN);
-        scene.world().setKineticSpeed(util.select().position(armPos), -32.0F);
-        scene.world().setKineticSpeed(util.select().position(util.grid().at(2, 1, 3)), -32.0F);
-        scene.world().setKineticSpeed(util.select().fromTo(util.grid().at(2, 1, 4), util.grid().at(2, 2, 4)), 32.0F);
+        scene.world().showSection(util.select().fromTo(depotCore, util.grid().at(3, 2, 4))
+                .add(util.select().fromTo(linkPos, boardTop)), Direction.DOWN);
+        scene.world().showSection(util.select().fromTo(deployerPos, motorDeployerPos)
+                .add(util.select().fromTo(5, 3, 2, 5, 3, 3)), Direction.DOWN);
+        scene.world().setKineticSpeed(util.select().fromTo(5, 3, 2, 5, 3, 3), 64);
+        scene.world().setKineticSpeed(util.select().position(5, 2, 2).add(util.select().position(6, 1, 2)), -64);
+        scene.world().setKineticSpeed(util.select().position(6, 2, 2).add(util.select().position(5, 1, 2)), 64);
+        scene.world().setKineticSpeed(util.select().position(armPos), -64.0F);
+        scene.world().setKineticSpeed(util.select().position(util.grid().at(2, 1, 3)), -64.0F);
+        scene.world().setKineticSpeed(util.select().fromTo(util.grid().at(2, 1, 4), util.grid().at(2, 2, 4)), 64.0F);
         scene.world().setKineticSpeed(util.select().fromTo(shaftPos, motorShaftPos), 48.0F);
         scene.world().setKineticSpeed(util.select().fromTo(deployerPos, motorDeployerPos), 32.0F);
         scene.world().createItemOnBeltLike(depotCore, Direction.UP, ModItems.ARC_REACTOR.get().getDefaultInstance());
         scene.world().createItemOnBeltLike(depotBp, Direction.UP, ModItems.BLUEPRINT_MARK_III.get().getDefaultInstance());
         scene.idle(10);
 
+        scene.overlay().showText(85)
+                .text("Set the reactor Depot as the arm's input and the Suit Assembly Station as its output. Supply the other parts first.")
+                .pointAt(util.vector().topOf(armPos)).placeNearTarget().attachKeyFrame();
+        scene.idle(45);
         scene.world().instructArm(armPos, ArmBlockEntity.Phase.MOVE_TO_INPUT, ItemStack.EMPTY, 0);
-        scene.idle(16);
-        scene.world().instructArm(armPos, ArmBlockEntity.Phase.MOVE_TO_OUTPUT, ModItems.ARC_REACTOR.get().getDefaultInstance(), 0);
-        scene.idle(16);
+        scene.idle(18);
+        scene.world().removeItemsFromBelt(depotCore);
+        scene.world().instructArm(armPos, ArmBlockEntity.Phase.MOVE_TO_OUTPUT, new ItemStack(ModItems.ARC_REACTOR.get()), 0);
+        scene.idle(18);
+        scene.world().instructArm(armPos, ArmBlockEntity.Phase.SEARCH_INPUTS, ItemStack.EMPTY, -1);
         scene.world().modifyBlockEntity(stationPos, SuitAssemblyStationBlockEntity.class, be -> {
             be.getInventory().setStackInSlot(SuitAssemblyStationBlockEntity.SLOT_BASE, ModItems.MARK_II_CHESTPLATE.get().getDefaultInstance());
             be.getInventory().setStackInSlot(SuitAssemblyStationBlockEntity.SLOT_CORE, ModItems.ARC_REACTOR.get().getDefaultInstance());
@@ -593,31 +618,26 @@ public final class IronManPonderScenes {
             be.getInventory().setStackInSlot(SuitAssemblyStationBlockEntity.SLOT_TECH, ModItems.REPULSOR_COMPONENT.get().getDefaultInstance());
             be.getInventory().setStackInSlot(SuitAssemblyStationBlockEntity.SLOT_BLUEPRINT, ModItems.BLUEPRINT_MARK_III.get().getDefaultInstance());
         });
-        scene.overlay().showText(75)
-                .text("Mechanical Arms & Stark Mechanical Arms target Suit Assembly, Arc Reactor, and Charging Stations to feed parts and extract outputs.")
-                .pointAt(util.vector().topOf(armPos))
-                .placeNearTarget()
-                .attachKeyFrame();
-        scene.idle(85);
+        scene.idle(20);
 
         scene.overlay().showText(75)
                 .colored(PonderPalette.BLUE)
-                .text("Couple a spinning Create Shaft into the rear or bottom face for direct RPM-to-FE power, and click overhead with a Stark Deployer to trigger builds.")
+                .text("Power the station with a rear or bottom shaft. Use a downward-facing Deployer in Use mode to start assembly.")
                 .pointAt(util.vector().topOf(shaftPos))
                 .placeNearTarget()
                 .attachKeyFrame();
         scene.world().moveDeployer(deployerPos, 1.0F, 16);
         scene.idle(20);
         scene.world().moveDeployer(deployerPos, -1.0F, 12);
-        scene.idle(50);
+        scene.idle(65);
 
         scene.world().flashDisplayLink(linkPos);
-        scene.world().setDisplayBoardText(boardTop, 0, Component.literal("Mark III (Calibrated)"));
-        scene.world().setDisplayBoardText(boardBottom, 0, Component.literal("FE 180k / 250k"));
+        scene.world().setDisplayBoardText(boardTop, 0, Component.literal("MARK III"));
+        scene.world().setDisplayBoardText(boardTop, 1, Component.literal("FE 180K"));
         scene.effects().indicateSuccess(boardTop);
         scene.overlay().showText(75)
                 .colored(PonderPalette.GREEN)
-                .text("Attach Display Links to broadcast docked tier, calibration status, RPM, coolant, and FE live onto Create Display Boards.")
+                .text("Select a powered Display Board with a Display Link. Attach the link to the station and select assembly status.")
                 .pointAt(util.vector().topOf(boardTop))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -634,13 +654,16 @@ public final class IronManPonderScenes {
         BlockPos tankPos = util.grid().at(1, 1, 2);
         BlockPos pumpPos = util.grid().at(2, 1, 2);
         BlockPos reactorPos = util.grid().at(4, 1, 2);
-        BlockPos chargerPos = util.grid().at(5, 1, 2);
+        BlockPos chargerPos = util.grid().at(3, 1, 3);
 
         scene.world().showSection(
-                util.select().fromTo(tankPos, chargerPos).add(util.select().fromTo(util.grid().at(1, 2, 2), util.grid().at(2, 1, 4))),
+                util.select().fromTo(tankPos, reactorPos).add(util.select().position(chargerPos)).add(util.select().fromTo(util.grid().at(1, 2, 2), util.grid().at(2, 1, 4))),
                 Direction.DOWN
         );
-        scene.world().setKineticSpeed(util.select().fromTo(pumpPos, util.grid().at(2, 1, 4)), 32.0F);
+        scene.world().setKineticSpeed(util.select().position(pumpPos), 32);
+        scene.world().setKineticSpeed(util.select().fromTo(1, 1, 3, 2, 1, 3), -32);
+        scene.world().modifyBlockEntity(tankPos, FluidTankBlockEntity.class,
+                be -> be.getTankInventory().fill(new FluidStack(Fluids.WATER, 6000), FluidAction.EXECUTE));
         scene.world().modifyBlockEntity(chargerPos, ChargingStationBlockEntity.class, be ->
                 populateFullSuit(be,
                         ModItems.ADVANCED_HELMET.get(),
@@ -651,9 +674,11 @@ public final class IronManPonderScenes {
         scene.idle(12);
 
         scene.world().propagatePipeChange(pumpPos);
+        scene.overlay().showLine(PonderPalette.BLUE, util.vector().centerOf(pumpPos), util.vector().centerOf(reactorPos), 65);
+        scene.overlay().showLine(PonderPalette.BLUE, util.vector().centerOf(pumpPos.east()), util.vector().centerOf(chargerPos), 65);
         scene.overlay().showText(75)
                 .colored(PonderPalette.BLUE)
-                .text("Pump Water through Gold-Titanium Encased Pipes and a Stark Pump (or Water Bucket) into the 4,000 mB coolant reservoirs.")
+                .text("Point the Stark Pump away from the water tank. Branch the pipe to both stations, then apply a Gold-Titanium Casing.")
                 .pointAt(util.vector().topOf(pumpPos))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -667,7 +692,7 @@ public final class IronManPonderScenes {
         );
         scene.overlay().showText(75)
                 .colored(PonderPalette.GREEN)
-                .text("Active cooling doubles Arc Reactor synthesis speed (2x at 5 mB/t) and boosts Charging Station throughput by +50% (2 mB/t).")
+                .text("Water doubles synthesis speed at 5 mB/t. The charger runs 50 percent faster at 2 mB/t.")
                 .pointAt(util.vector().topOf(reactorPos))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -685,8 +710,10 @@ public final class IronManPonderScenes {
 
     public static void starkProcessing(SceneBuilder builder, SceneBuildingUtil util) {
         CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-        scene.title("stark_processing", "Stark Ore Crushing, Alloy Mixing & Pressing");
+        scene.title("stark_processing", "Crushing, Mixing and Pressing");
         scene.configureBasePlate(0, 0, 8);
+        scene.scaleSceneView(0.81F);
+        scene.setSceneOffsetY(-0.75F);
         scene.world().showSection(util.select().layer(0), Direction.UP);
         scene.idle(5);
 
@@ -710,12 +737,12 @@ public final class IronManPonderScenes {
         scene.world().setKineticSpeed(util.select().position(mixerPos), -48.0F);
         scene.world().setKineticSpeed(util.select().position(util.grid().at(5, 4, 3)), 48.0F);
         scene.world().setKineticSpeed(util.select().fromTo(util.grid().at(5, 3, 4), util.grid().at(5, 4, 4)), -48.0F);
-        scene.world().setKineticSpeed(util.select().fromTo(pressPos, util.grid().at(7, 3, 3)), 32.0F);
+        scene.world().setKineticSpeed(util.select().fromTo(pressPos, util.grid().at(7, 3, 3)), 64.0F);
         scene.idle(12);
 
         scene.world().createItemOnBeltLike(crushDepot, Direction.UP, ModItems.RAW_TITANIUM.get().getDefaultInstance());
         scene.overlay().showText(75)
-                .text("Stark Crushing Wheels & Millstones run at 25% lower Stress Impact and extract Titanium, Cobalt, Tungsten, Lithium & Crystals from stone.")
+                .text("Crush Titanium Ore between inward-turning wheels for Raw Titanium. Milling Basalt can yield Titanium Nuggets.")
                 .pointAt(util.vector().topOf(controllerPos))
                 .placeNearTarget()
                 .attachKeyFrame();
@@ -724,22 +751,28 @@ public final class IronManPonderScenes {
         scene.world().modifyBlockEntity(mixerPos, MechanicalMixerBlockEntity.class, MechanicalMixerBlockEntity::startProcessingBasin);
         scene.overlay().showText(75)
                 .colored(PonderPalette.BLUE)
-                .text("Stark Mixers synthesize renewable Gold-Titanium Alloys, Silicon Wafers, Amethyst Shards, and Lithium in heated Basins.")
+                .text("Mix Titanium, Iron, Cobalt and Brass Ingots with Coal in a heated Basin for 3 Titanium Alloy Ingots.")
                 .pointAt(util.vector().topOf(basinPos))
                 .placeNearTarget()
                 .attachKeyFrame();
         scene.idle(85);
 
-        scene.world().createItemOnBeltLike(pressDepot, Direction.UP, new ItemStack(Items.IRON_INGOT));
-        scene.world().modifyBlockEntity(pressPos, MechanicalPressBlockEntity.class,
-                be -> be.getPressingBehaviour().start(PressingBehaviour.Mode.WORLD));
-        scene.idle(18);
-        scene.world().createItemOnBeltLike(pressDepot, Direction.UP, ModItems.ARMOR_PLATING.get().getDefaultInstance());
+        scene.world().createItemOnBeltLike(pressDepot, Direction.UP, new ItemStack(WorkshopExamples.PLATING.input()));
+        scene.overlay().showText(65)
+                .text("Place one Titanium Ingot on a Depot two blocks below a powered Stark Press.")
+                .pointAt(util.vector().topOf(pressDepot))
+                .placeNearTarget()
+                .attachKeyFrame();
+        scene.idle(70);
+        press(scene, pressPos);
+        scene.world().removeItemsFromBelt(pressDepot);
+        scene.world().createItemOnBeltLike(pressDepot, Direction.UP, new ItemStack(WorkshopExamples.PLATING.output()));
+        scene.idle(16);
         scene.effects().indicateSuccess(pressDepot);
         scene.overlay().showText(75)
                 .colored(PonderPalette.GREEN)
-                .text("Stark Presses stamp heavy armor plates with identical Create recipe compatibility and reduced SU load.")
-                .pointAt(util.vector().topOf(pressPos))
+                .text("Collect one Titanium Armor Plating from the Depot.")
+                .pointAt(util.vector().topOf(pressDepot))
                 .placeNearTarget()
                 .attachKeyFrame();
         scene.idle(85);
@@ -754,38 +787,236 @@ public final class IronManPonderScenes {
 
         BlockPos drillPos = util.grid().at(2, 1, 2);
         BlockPos sawPos = util.grid().at(4, 1, 2);
-        BlockPos logPos = util.grid().at(5, 1, 2);
-        BlockPos casingPos = util.grid().at(6, 1, 2);
+        BlockPos logPos = sawPos.north();
+        BlockPos shaftPos = drillPos.west();
 
-        scene.world().showSection(util.select().fromTo(util.grid().at(0, 1, 2), util.grid().at(6, 2, 4)), Direction.DOWN);
+        scene.world().showSection(util.select().fromTo(util.grid().at(0, 1, 1), util.grid().at(6, 2, 4)), Direction.DOWN);
         scene.world().setKineticSpeed(util.select().fromTo(util.grid().at(0, 1, 2), drillPos), 48.0F);
         scene.world().setKineticSpeed(util.select().fromTo(sawPos, util.grid().at(4, 1, 4)), 48.0F);
         scene.world().setKineticSpeed(util.select().position(util.grid().at(6, 2, 2)), -48.0F);
         scene.idle(12);
 
         scene.overlay().showText(75)
-                .text("Stark Mechanical Drills break ores and stone along Contraptions or stationary rigs with 25% lower Stress Impact.")
+                .text("Aim a rotating Stark Drill at the ore. It breaks the block directly in front.")
                 .pointAt(util.vector().topOf(drillPos))
                 .placeNearTarget()
                 .attachKeyFrame();
-        scene.idle(85);
+        scene.idle(40);
+        scene.world().destroyBlock(drillPos.east());
+        scene.idle(45);
 
         scene.overlay().showText(75)
                 .colored(PonderPalette.BLUE)
-                .text("Stark Mechanical Saws harvest trees & process timber cleanly; ItemHandler capability is exposed on sides/top for automation.")
+                .text("Connect a shaft behind a horizontal Stark Saw. Face the blade toward a tree trunk to cut it.")
                 .pointAt(util.vector().topOf(logPos))
                 .placeNearTarget()
                 .attachKeyFrame();
-        scene.idle(85);
+        scene.idle(40);
+        scene.world().destroyBlock(logPos);
+        scene.idle(45);
 
-        scene.overlay().showControls(util.vector().topOf(casingPos), Pointing.DOWN, 45)
-                .withItem(ModItems.TITANIUM_ALLOY_INGOT.get().getDefaultInstance());
+        encaseShaft(scene, util, shaftPos, 48);
         scene.overlay().showText(75)
                 .colored(PonderPalette.GREEN)
-                .text("Apply Gold-Titanium Casings to shafts, cogwheels, and fluid pipes for blast-resistant workshop relays.")
-                .pointAt(util.vector().topOf(casingPos))
+                .text("Right-click a shaft with a Gold-Titanium Casing. You can also encase small and large cogwheels or fluid pipes.")
+                .pointAt(util.vector().topOf(shaftPos))
                 .placeNearTarget()
                 .attachKeyFrame();
         scene.idle(85);
+    }
+
+    private static void encaseShaft(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos shaft, float rpm) {
+        scene.overlay().showControls(util.vector().topOf(shaft), Pointing.DOWN, 45)
+                .rightClick().withItem(new ItemStack(ModBlocks.GOLD_TITANIUM_CASING.get()));
+        scene.idle(20);
+        scene.world().setBlock(shaft, CreateCompat.GOLD_TITANIUM_ENCASED_SHAFT.get().defaultBlockState()
+                .setValue(BlockStateProperties.AXIS, Direction.Axis.X), true);
+        scene.world().setKineticSpeed(util.select().position(shaft), rpm);
+    }
+
+    public static void suitRemote(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("suit_remote", "Calling a Suit from a Linked Bay");
+        scene.configureBasePlate(0, 0, 7);
+        scene.showBasePlate();
+        BlockPos bay = util.grid().at(4, 1, 2);
+        BlockPos bank = bay.south();
+        Vec3 target = util.vector().centerOf(bay);
+        Vec3 air = util.vector().centerOf(1, 2, 2);
+        scene.world().showSection(util.select().fromTo(bay, bank), Direction.DOWN);
+        dock(scene, bay, IronManSuitTier.POWERED);
+        scene.idle(20);
+        scene.overlay().showText(85)
+                .text("Use a Charging Station you can access. In Survival the station pays for dispatch, 10,000 FE by default.")
+                .pointAt(util.vector().topOf(bank)).placeNearTarget().attachKeyFrame();
+        scene.idle(95);
+        scene.overlay().showControls(target.add(0, 1.5, 0), Pointing.LEFT, 65)
+                .rightClick().whileSneaking().withItem(new ItemStack(ModItems.SUIT_REMOTE.get()));
+        scene.overlay().showText(75)
+                .text("Sneak-right-click the station with the Suit Remote to link it. Make this your active bay.")
+                .pointAt(target).placeNearTarget().attachKeyFrame();
+        scene.idle(85);
+        scene.overlay().showControls(air, Pointing.DOWN, 50).rightClick().withItem(new ItemStack(ModItems.SUIT_REMOTE.get()));
+        scene.effects().indicateRedstone(bay);
+        scene.overlay().showText(80).colored(PonderPalette.RED)
+                .text("Right-click in the air. Mark III is Stage 2, so the call fails and the suit stays here.")
+                .pointAt(target).placeNearTarget().attachKeyFrame();
+        scene.idle(90);
+        dock(scene, bay, IronManSuitTier.ADVANCED);
+        scene.overlay().showText(85)
+                .text("Dock a Stage 3+ suit such as Mark XLVI. Sneak-right-click in the air to select among linked bays.")
+                .pointAt(target).placeNearTarget().attachKeyFrame();
+        scene.idle(95);
+        scene.overlay().showControls(air, Pointing.DOWN, 45).rightClick().withItem(new ItemStack(ModItems.SUIT_REMOTE.get()));
+        scene.overlay().showText(85).colored(PonderPalette.GREEN)
+                .text("Right-click in the air again. The Stage 3 suit flies to you.")
+                .pointAt(target.add(0, 1.5, 0)).attachKeyFrame();
+        scene.idle(20);
+        scene.world().modifyBlockEntity(bay, ChargingStationBlockEntity.class, be -> {
+            for (int slot = ChargingStationBlockEntity.SLOT_HEAD; slot <= ChargingStationBlockEntity.SLOT_FEET; slot++) {
+                be.getInventory().setStackInSlot(slot, ItemStack.EMPTY);
+            }
+        });
+        scene.overlay().showLine(PonderPalette.GREEN, target, air, 40);
+        var suit = mannequin(scene, 4.5, 2, 2.5);
+        scene.world().modifyEntity(suit, e -> ModItems.SUIT_SETS.get(IronManSuitTier.ADVANCED)
+                .forEach((type, item) -> ((ArmorStand) e).setItemSlot(type.getSlot(), displayPiece(item.get()))));
+        for (int step = 1; step <= 24; step++) {
+            double progress = step / 24.0;
+            scene.world().modifyEntity(suit, e -> e.setPos(4.5 - 3 * progress, 2 - progress, 2.5));
+            scene.idle(1);
+        }
+        scene.effects().indicateSuccess(BlockPos.containing(air));
+        scene.idle(55);
+    }
+
+    public static void suitGantryPlatform(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("suit_gantry_platform", "Equipping and Returning a Suit");
+        scene.configureBasePlate(0, 0, 7);
+        scene.showBasePlate();
+        BlockPos pad = util.grid().at(3, 1, 2);
+        BlockPos bank = pad.south();
+        Vec3 center = util.vector().centerOf(pad);
+        scene.world().showSection(util.select().fromTo(pad, bank), Direction.DOWN);
+        scene.idle(15);
+        scene.overlay().showLine(PonderPalette.BLUE, util.vector().topOf(bank), center, 60);
+        scene.overlay().showText(75)
+                .text("Power the Suit Gantry Platform with an adjacent charged Capacitor Bank. Leave the pad's armor buffer empty.")
+                .pointAt(center).placeNearTarget().attachKeyFrame();
+        scene.idle(85);
+        scene.world().showSection(util.select().position(pad.east()).add(util.select().position(pad.west())), Direction.DOWN);
+        dock(scene, pad.east(), IronManSuitTier.POWERED);
+        dock(scene, pad.west(), IronManSuitTier.ADVANCED);
+        scene.idle(20);
+        scene.overlay().showText(110)
+                .text("Place two Charging Stations you can access beside the pad. Right-click the empty pad with an empty hand to cycle bays.")
+                .pointAt(center).placeNearTarget().attachKeyFrame();
+        for (Direction side : List.of(Direction.EAST, Direction.WEST)) {
+            scene.overlay().showControls(center.add(0, 1.55, 0), Pointing.DOWN, 35).rightClick();
+            scene.world().modifyBlockEntityNBT(util.select().position(pad), SuitGantryPlatformBlockEntity.class,
+                    tag -> tag.putString("PreferredLinkedDir", side.getName()));
+            scene.overlay().showLine(PonderPalette.BLUE, center, util.vector().topOf(pad.relative(side)), 45);
+            scene.effects().indicateSuccess(pad.relative(side));
+            scene.idle(60);
+        }
+
+        var wearer = mannequin(scene, 3.5, 1, 0.5);
+        scene.overlay().showText(90)
+                .text("Walk onto the pad without sneaking. Stand still until the selected suit locks into place, boots first.")
+                .pointAt(center).placeNearTarget().attachKeyFrame();
+        walk(scene, wearer, true, false);
+        transferSuit(scene, util, pad, wearer, false);
+        scene.overlay().showText(70)
+                .text("Step fully off the pad to reset it. Staying on it will not start another cycle.")
+                .pointAt(center).placeNearTarget().attachKeyFrame();
+        walk(scene, wearer, false, false);
+        scene.idle(60);
+        scene.overlay().showText(100).colored(PonderPalette.GREEN)
+                .text("Sneak as you step back on. The suit returns to the previous bay if it still has room.")
+                .pointAt(util.vector().centerOf(pad.west())).placeNearTarget().attachKeyFrame();
+        walk(scene, wearer, true, true);
+        transferSuit(scene, util, pad, wearer, true);
+        walk(scene, wearer, false, false);
+        scene.world().modifyEntity(wearer, e -> e.discard());
+        scene.idle(15);
+        scene.overlay().showControls(center.add(0, 1.55, 0), Pointing.DOWN, 65).rightClick().whileSneaking();
+        scene.world().modifyBlockEntity(pad, SuitGantryPlatformBlockEntity.class, be -> be.setAutoTriggerEnabled(false));
+        scene.effects().indicateRedstone(pad);
+        scene.overlay().showText(110)
+                .text("For redstone control, sneak-right-click the pad with an empty hand. Stand on it and send a pulse. Toggle again for walk-on mode.")
+                .pointAt(center).placeNearTarget().attachKeyFrame();
+        scene.idle(120);
+    }
+
+    private static void dock(CreateSceneBuilder scene, BlockPos bay, IronManSuitTier tier) {
+        scene.world().modifyBlockEntity(bay, ChargingStationBlockEntity.class, be ->
+                ModItems.SUIT_SETS.get(tier).values().forEach(item -> {
+                    ItemStack stack = displayPiece(item.get());
+                    be.getInventory().setStackInSlot(SuitGantryPlatformBlockEntity.slotIndexForArmor(stack), stack);
+                }));
+    }
+
+    private static ItemStack displayPiece(IronManArmorItem armor) {
+        ItemStack stack = armor.getDefaultInstance();
+        if (armor.getSuitTier() == IronManSuitTier.ADVANCED) {
+            SuitCustomizationHelper.setColorPreset(stack, SuitColorPreset.STEALTH);
+        }
+        return stack;
+    }
+
+    private static ElementLink<EntityElement> mannequin(CreateSceneBuilder scene, double x, double y, double z) {
+        return scene.world().createEntity(level -> {
+            ArmorStand stand = new ArmorStand(level, x, y, z);
+            stand.setNoGravity(true);
+            stand.setShowArms(true);
+            stand.setNoBasePlate(true);
+            stand.setYRot(180);
+            stand.setYBodyRot(180);
+            return stand;
+        });
+    }
+
+    private static void walk(CreateSceneBuilder scene, ElementLink<EntityElement> wearer, boolean enter, boolean sneak) {
+        scene.world().modifyEntity(wearer, e -> e.setShiftKeyDown(sneak));
+        for (int step = 1; step <= 20; step++) {
+            double fraction = (enter ? step : 20 - step) / 20.0;
+            scene.world().modifyEntity(wearer, e -> e.setPos(3.5, fraction > 0.6 ? 1.1875 : 1, 0.5 + 2 * fraction));
+            scene.idle(1);
+        }
+    }
+
+    private static void transferSuit(CreateSceneBuilder scene, SceneBuildingUtil util, BlockPos pad,
+                                     ElementLink<EntityElement> wearer, boolean returning) {
+        List<Phase> order = List.of(Phase.FEET, Phase.LEGS, Phase.CHEST, Phase.HEAD);
+        List<EquipmentSlot> slots = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
+        for (Phase phase : returning ? order.reversed() : order) {
+            int slot = phase.getSlotIndex();
+            scene.world().modifyBlockEntityNBT(util.select().position(pad), SuitGantryPlatformBlockEntity.class, tag -> {
+                tag.putInt("Phase", phase.getId());
+                tag.putInt("PhaseTicks", phase.getBaseDuration() / 2);
+                tag.putString("ActiveSourceDir", Direction.WEST.getName());
+                tag.putBoolean("StripMode", returning);
+            });
+            scene.idle(10);
+            scene.world().modifyEntity(wearer, entity -> {
+                if (entity instanceof ArmorStand stand && entity.level().getBlockEntity(pad.west()) instanceof ChargingStationBlockEntity bay) {
+                    var inventory = bay.getInventory();
+                    EquipmentSlot part = slots.get(slot);
+                    ItemStack docked = inventory.getStackInSlot(slot);
+                    inventory.setStackInSlot(slot, stand.getItemBySlot(part));
+                    stand.setItemSlot(part, docked);
+                }
+            });
+            scene.effects().indicateSuccess(returning ? pad.west() : pad);
+            scene.idle(10);
+        }
+        scene.world().modifyBlockEntityNBT(util.select().position(pad), SuitGantryPlatformBlockEntity.class, tag -> {
+            tag.putInt("Phase", Phase.IDLE.getId());
+            tag.putInt("PhaseTicks", 0);
+            tag.remove("ActiveSourceDir");
+            tag.putBoolean("StripMode", false);
+        });
+        scene.idle(20);
     }
 }

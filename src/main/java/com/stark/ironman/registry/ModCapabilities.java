@@ -1,9 +1,12 @@
 package com.stark.ironman.registry;
 
+import com.stark.ironman.block.entity.SuitGantryPlatformBlockEntity;
 import com.stark.ironman.energy.SuitItemEnergyStorage;
 import com.stark.ironman.item.armor.IronManArmorItem;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+import java.util.function.BooleanSupplier;
 
 /**
  * Attaches NeoForge {@link Capabilities.EnergyStorage} capabilities to suit items, Arc Reactors,
@@ -103,7 +106,8 @@ public final class ModCapabilities {
                 ModBlockEntities.SUIT_GANTRY_PLATFORM.get(),
                 (blockEntity, side) -> new StationAutomationItemHandler(
                         blockEntity.getInventory(),
-                        -1
+                        -1,
+                        () -> blockEntity.getPhase() == SuitGantryPlatformBlockEntity.Phase.IDLE
                 )
         );
     }
@@ -114,10 +118,18 @@ public final class ModCapabilities {
     private static final class StationAutomationItemHandler implements net.neoforged.neoforge.items.IItemHandler {
         private final net.neoforged.neoforge.items.ItemStackHandler delegate;
         private final int outputSlot;
+        // A funnel may cache the capability before a sequence starts.
+        private final BooleanSupplier available;
 
         StationAutomationItemHandler(net.neoforged.neoforge.items.ItemStackHandler delegate, int outputSlot) {
+            this(delegate, outputSlot, () -> true);
+        }
+
+        StationAutomationItemHandler(net.neoforged.neoforge.items.ItemStackHandler delegate, int outputSlot,
+                                     BooleanSupplier available) {
             this.delegate = delegate;
             this.outputSlot = outputSlot;
+            this.available = available;
         }
 
         @Override
@@ -132,7 +144,7 @@ public final class ModCapabilities {
 
         @Override
         public net.minecraft.world.item.ItemStack insertItem(int slot, net.minecraft.world.item.ItemStack stack, boolean simulate) {
-            if (slot == outputSlot || !delegate.isItemValid(slot, stack)) {
+            if (!available.getAsBoolean() || slot == outputSlot || !delegate.isItemValid(slot, stack)) {
                 return stack;
             }
             return delegate.insertItem(slot, stack, simulate);
@@ -140,7 +152,7 @@ public final class ModCapabilities {
 
         @Override
         public net.minecraft.world.item.ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if (outputSlot >= 0 && slot != outputSlot) {
+            if (!available.getAsBoolean() || (outputSlot >= 0 && slot != outputSlot)) {
                 return net.minecraft.world.item.ItemStack.EMPTY;
             }
             return delegate.extractItem(slot, amount, simulate);

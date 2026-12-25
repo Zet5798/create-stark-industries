@@ -164,3 +164,9 @@ Verified empirically with Nano Banana (`image-generator` subagent): direct diffu
 
 ### 6.5 Automated UV-Coverage & Shader Texture Verification *(Completed)*
 - ✅ Added `Phase6AtlasAndAssetTest` + expanded `SuitCustomizationTest` & `IronManMilestone8Tests` (`phase6VisualSyncAndFinishParityVerification`) verifying `1024x1024` / `512x512` / `32x32` RGBA PNGs, exact UV island mask equality, valid `_n` / `_s` / `_glow` siblings, `9/9` custom finish parity across all post-Prototype tiers, and `suitDeployTicks` sync/serialization.
+
+## Phase 7 - Workshop reliability
+
+- **7.1** Automatic Suit Gantry cycles wait for the pad to clear. Active transfers lock the automation slots.
+- **7.2** Added three Ponder lessons and corrected the press, reactor and local docking demonstrations. The [playback checklist](PONDER_PLAYBACK.md) tracks client coverage and pending player verification.
+- **7.3** Added [Suit Gantry Status](CREATE_AND_MODPACK_INTEGRATION.md#suit-gantry-status) for Create Display Links. Server GameTests check board output, supply selection, access, power and interrupted transfers.

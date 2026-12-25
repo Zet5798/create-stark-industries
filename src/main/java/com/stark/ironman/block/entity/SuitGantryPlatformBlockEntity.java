@@ -67,7 +67,6 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
     public static final int BASE_CHEST_TICKS = 20;
     public static final int BASE_HEAD_TICKS = 18;
     public static final int BASE_RETRACTING_TICKS = 14;
-    public static final int EXIT_COOLDOWN_TICKS = 40;
 
     private static final EquipmentSlot[] EQUIP_SLOTS = {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
@@ -155,7 +154,8 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
     private boolean equippedAnyThisSequence = false;
     private @Nullable IronManSuitTier lastCompletedTier;
     private int phaseTicks = 0;
-    private int exitCooldownTicks = 0;
+    // A swap can leave the old suit in the source. Never auto-equip it on the same visit.
+    private boolean waitingForPadExit;
     private int activePlayerId = -1;
     private @Nullable UUID activePlayerUuid;
     private @Nullable WeakReference<Player> activePlayerRef;
@@ -219,8 +219,8 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
         return phaseTicks;
     }
 
-    public int getExitCooldownTicks() {
-        return exitCooldownTicks;
+    public boolean isWaitingForPadExit() {
+        return waitingForPadExit;
     }
 
     public int getActivePlayerId() {
@@ -248,6 +248,10 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
     }
 
     public int countStoredPieces() {
+        return countArmorSlots(inventory);
+    }
+
+    private static int countArmorSlots(ItemStackHandler inventory) {
         int count = 0;
         for (int i = SLOT_HEAD; i <= SLOT_FEET; i++) {
             if (!inventory.getStackInSlot(i).isEmpty()) {
@@ -322,13 +326,22 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
         return null;
     }
 
-    private boolean stationHasArmor(ChargingStationBlockEntity station) {
-        for (int i = SLOT_HEAD; i <= SLOT_FEET; i++) {
-            if (!station.getInventory().getStackInSlot(i).isEmpty()) {
-                return true;
-            }
+    public record SupplyPreview(@Nullable Direction bay, int pieces) {
+    }
+
+    /**
+     * Public displays have no player context. Use the same selection as the pad owner,
+     * or only public stations for an unclaimed pad. Never expose stacks or player data.
+     */
+    public SupplyPreview previewSupply() {
+        int local = countStoredPieces();
+        if (local > 0 || level == null) {
+            return new SupplyPreview(null, local);
         }
-        return false;
+        Direction bay = findEffectiveEquipAdjacentDir(level, ownerUuid);
+        ChargingStationBlockEntity station = bay == null ? null : getAdjacentStation(level, bay, ownerUuid);
+        return station == null ? new SupplyPreview(null, 0)
+                : new SupplyPreview(bay, countArmorSlots(station.getInventory()));
     }
 
     private @Nullable Direction findEffectiveEquipAdjacentDir(Level lvl, @Nullable UUID playerUuid) {
@@ -337,13 +350,13 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
         }
         if (preferredLinkedDir != null) {
             ChargingStationBlockEntity preferred = getAdjacentStation(lvl, preferredLinkedDir, playerUuid);
-            if (preferred != null && stationHasArmor(preferred)) {
+            if (preferred != null && countArmorSlots(preferred.getInventory()) > 0) {
                 return preferredLinkedDir;
             }
         }
         for (Direction dir : getAdjacentSearchOrder()) {
             ChargingStationBlockEntity station = getAdjacentStation(lvl, dir, playerUuid);
-            if (station != null && stationHasArmor(station)) {
+            if (station != null && countArmorSlots(station.getInventory()) > 0) {
                 return dir;
             }
         }
@@ -489,6 +502,7 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
         lastRedstonePowered = powered;
         setChanged();
         if (risingEdge && level instanceof ServerLevel sl && phase == Phase.IDLE) {
+            // A new pulse is an explicit request, even during the same visit.
             tryTriggerForStandingPlayer(sl, true);
         }
     }
@@ -504,17 +518,14 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
             powerWarningCooldown--;
         }
 
-        if (phase == Phase.IDLE) {
-            if (exitCooldownTicks > 0) {
-                exitCooldownTicks--;
-                if (!hasEligiblePlayerOnPad(level)) {
-                    exitCooldownTicks = 0;
-                }
-            } else if (autoTriggerEnabled && level.getGameTime() % 2L == 0L) {
-                tryTriggerForStandingPlayer(level, false);
-            }
-        } else {
+        if (phase != Phase.IDLE) {
             tickActiveSequence(level, pos, state);
+        }
+
+        // A player can step off and return while the arms retract. Only IDLE can start a visit.
+        boolean checkExit = waitingForPadExit && (phase == Phase.RETRACTING || phase == Phase.IDLE);
+        if ((checkExit || (phase == Phase.IDLE && autoTriggerEnabled)) && level.getGameTime() % 2L == 0L) {
+            tryTriggerForStandingPlayer(level, false);
         }
 
         lastSyncedEnergy = StationBlockEntityHelper.syncEnergyIfNeeded(
@@ -534,25 +545,24 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
         );
     }
 
-    private boolean hasEligiblePlayerOnPad(ServerLevel level) {
+    private void tryTriggerForStandingPlayer(ServerLevel level, boolean redstonePulse) {
         List<Player> players = level.getEntitiesOfClass(Player.class, getPadTriggerBox(),
                 p -> p.isAlive() && !p.isSpectator() && isAccessibleBy(p));
-        return !players.isEmpty();
-    }
-
-    private boolean tryTriggerForStandingPlayer(ServerLevel level, boolean ignoreExitCooldown) {
-        if (phase != Phase.IDLE || (!ignoreExitCooldown && exitCooldownTicks > 0)) {
-            return false;
+        if (players.isEmpty()) {
+            if (waitingForPadExit) {
+                waitingForPadExit = false;
+                setChanged();
+            }
+            return;
         }
-        List<Player> players = level.getEntitiesOfClass(Player.class, getPadTriggerBox(),
-                p -> p.isAlive() && !p.isSpectator() && isAccessibleBy(p));
+        if (phase != Phase.IDLE || (!redstonePulse && (waitingForPadExit || !autoTriggerEnabled))) {
+            return;
+        }
         for (Player player : players) {
-            boolean wantStrip = player.isShiftKeyDown();
-            if (tryStartSequence(level, player, wantStrip)) {
-                return true;
+            if (tryStartSequence(level, player, player.isShiftKeyDown())) {
+                return;
             }
         }
-        return false;
     }
 
     public boolean tryStartSequence(ServerLevel level, Player player, boolean strip) {
@@ -592,6 +602,7 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
             }
         }
 
+        this.waitingForPadExit = true;
         this.stripMode = strip;
         this.backupSlowMode = slowBackup;
         this.activeSourceDir = sourceDir;
@@ -946,7 +957,6 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
         this.equippedAnyThisSequence = false;
         this.lastCompletedTier = null;
         this.backupSlowMode = false;
-        this.exitCooldownTicks = EXIT_COOLDOWN_TICKS;
         setActiveState(level, false);
         setChanged();
         StationBlockEntityHelper.syncToClient(this);
@@ -990,7 +1000,7 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
             tag.putString("LastTier", lastCompletedTier.getSerializedName());
         }
         tag.putInt("PhaseTicks", phaseTicks);
-        tag.putInt("ExitCooldown", exitCooldownTicks);
+        tag.putBoolean("WaitingForPadExit", waitingForPadExit);
         tag.putInt("ActivePlayerId", activePlayerId);
         if (activePlayerUuid != null) {
             tag.putUUID("ActivePlayerUuid", activePlayerUuid);
@@ -1024,7 +1034,10 @@ public class SuitGantryPlatformBlockEntity extends BlockEntity {
                 ? findTierByName(tag.getString("LastTier"))
                 : null;
         phaseTicks = Math.max(0, tag.getInt("PhaseTicks"));
-        exitCooldownTicks = Math.max(0, tag.getInt("ExitCooldown"));
+        // Older saves only recorded a cooldown after retraction.
+        waitingForPadExit = tag.contains("WaitingForPadExit")
+                ? tag.getBoolean("WaitingForPadExit")
+                : phase != Phase.IDLE || tag.getInt("ExitCooldown") > 0;
         activePlayerId = tag.contains("ActivePlayerId") ? tag.getInt("ActivePlayerId") : -1;
         activePlayerUuid = tag.hasUUID("ActivePlayerUuid") ? tag.getUUID("ActivePlayerUuid") : null;
         activePlayerRef = null;

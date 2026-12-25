@@ -10,8 +10,11 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.GZIPInputStream;
@@ -19,17 +22,20 @@ import java.util.zip.GZIPInputStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PonderAndJeiAssetsTest {
-    private static final Map<String, Integer> EXPECTED_PONDER_SCENES = Map.of(
-            "kinetic_dynamo", 4,
-            "charging_station", 4,
-            "arc_reactor_station", 3,
-            "suit_assembly_station", 3,
-            "sequenced_assembly", 3,
-            "armor_station", 3,
-            "robotic_gantry", 3,
-            "fluid_cooling", 3,
-            "stark_processing", 3,
-            "stark_automation_tools", 3
+    private static final Map<String, Integer> EXPECTED_PONDER_SCENES = Map.ofEntries(
+            Map.entry("kinetic_dynamo", 4),
+            Map.entry("charging_station", 4),
+            Map.entry("arc_reactor_station", 5),
+            Map.entry("suit_assembly_station", 3),
+            Map.entry("sequenced_assembly", 3),
+            Map.entry("programmable_nanomaterial", 4),
+            Map.entry("armor_station", 3),
+            Map.entry("robotic_gantry", 3),
+            Map.entry("fluid_cooling", 3),
+            Map.entry("stark_processing", 4),
+            Map.entry("stark_automation_tools", 3),
+            Map.entry("suit_remote", 5),
+            Map.entry("suit_gantry_platform", 6)
     );
 
     @Test
@@ -122,7 +128,76 @@ class PonderAndJeiAssetsTest {
     }
 
     @Test
-    void ponderScenesJavaAndEnUsHeadersAndTextsMatch() throws IOException {
+    void registeredItemsOpenTheIntendedStories() throws IOException {
+        Path directory = scenesPath().getParent();
+        String plugin = Files.readString(directory.resolve("IronManPonderPlugin.java"));
+        String tags = Files.readString(directory.resolve("IronManPonderTags.java"));
+        Matcher groups = Pattern.compile("itemHelper\\.forComponents\\((.*?)\\)\\s*(\\.addStoryBoard.*?);",
+                Pattern.DOTALL).matcher(plugin);
+        Pattern item = Pattern.compile("(\\w+\\.\\w+)\\.get\\(\\)");
+        Pattern scene = Pattern.compile("addStoryBoard\\(\"([^\"]+)\"");
+        Map<String, Set<String>> bindings = new HashMap<>();
+        Set<String> registered = new HashSet<>();
+        while (groups.find()) {
+            Matcher items = item.matcher(groups.group(1));
+            while (items.find()) {
+                String component = items.group(1);
+                assertFalse(component.contains("GOLD_TITANIUM_ENCASED_"), "Encased blocks have no item");
+                assertTrue(tags.contains(".add(" + component + ".get())"), "Missing tag for " + component);
+                Matcher stories = scene.matcher(groups.group(2));
+                while (stories.find()) {
+                    String id = stories.group(1);
+                    registered.add(id);
+                    assertTrue(bindings.computeIfAbsent(component, k -> new HashSet<>()).add(id),
+                            "Duplicate story " + component + " / " + id);
+                }
+            }
+        }
+        assertEquals(EXPECTED_PONDER_SCENES.keySet(), registered);
+        assertEquals(Set.of("suit_remote"), bindings.get("ModItems.SUIT_REMOTE"));
+        assertEquals(Set.of("programmable_nanomaterial"), bindings.get("ModItems.PROGRAMMABLE_NANOMATERIAL"));
+        assertEquals(Set.of("suit_gantry_platform"), bindings.get("ModBlocks.SUIT_GANTRY_PLATFORM"));
+        assertEquals(Set.of("charging_station"), bindings.get("ModBlocks.ENERGY_STORAGE_BLOCK"));
+        assertEquals(Set.of("charging_station", "fluid_cooling"), bindings.get("ModBlocks.CHARGING_STATION"));
+        assertEquals(Set.of("kinetic_dynamo", "fluid_cooling", "stark_automation_tools"),
+                bindings.get("ModBlocks.GOLD_TITANIUM_CASING"));
+        assertEquals(Set.of("sequenced_assembly", "arc_reactor_station"), bindings.get("ModItems.ARC_REACTOR"));
+        assertEquals(Set.of("arc_reactor_station"), bindings.get("ModItems.ADVANCED_ARC_REACTOR"));
+        assertEquals(Set.of("stark_processing"), bindings.get("ModItems.ARMOR_PLATING"));
+    }
+
+    @Test
+    void nanomaterialLessonMatchesTheTwoPassRecipe() throws IOException {
+        String path = "/data/ironman/recipe/create/sequenced_assembly/programmable_nanomaterial.json";
+        try (InputStream stream = getClass().getResourceAsStream(path)) {
+            assertNotNull(stream);
+            JsonObject recipe = new Gson().fromJson(new String(stream.readAllBytes(), StandardCharsets.UTF_8), JsonObject.class);
+            assertEquals(2, recipe.get("loops").getAsInt());
+            assertEquals("ironman:titanium_alloy_ingot", recipe.getAsJsonObject("ingredient").get("item").getAsString());
+            var sequence = recipe.getAsJsonArray("sequence");
+            assertEquals(4, sequence.size());
+            var inputs = List.of("cobalt_ingot", "lithium_dust", "energy_crystal");
+            for (int i = 0; i < inputs.size(); i++) {
+                JsonObject step = sequence.get(i).getAsJsonObject();
+                assertEquals("create:deploying", step.get("type").getAsString());
+                assertEquals("ironman:" + inputs.get(i),
+                        step.getAsJsonArray("ingredients").get(1).getAsJsonObject().get("item").getAsString());
+            }
+            assertEquals("create:pressing", sequence.get(3).getAsJsonObject().get("type").getAsString());
+            var results = recipe.getAsJsonArray("results");
+            assertEquals(2, results.size());
+            JsonObject good = results.get(0).getAsJsonObject();
+            JsonObject defect = results.get(1).getAsJsonObject();
+            assertEquals("ironman:programmable_nanomaterial", good.get("id").getAsString());
+            assertEquals(2, good.get("count").getAsInt());
+            assertEquals(85, good.get("chance").getAsDouble());
+            assertEquals("ironman:defective_nanomaterial", defect.get("id").getAsString());
+            assertEquals(15, defect.get("chance").getAsDouble());
+            assertEquals(1, defect.has("count") ? defect.get("count").getAsInt() : 1);
+        }
+    }
+
+    private static Path scenesPath() {
         Path cwd = Path.of("").toAbsolutePath();
         Path scenesPath = null;
         for (Path dir = cwd; dir != null; dir = dir.getParent()) {
@@ -133,7 +208,12 @@ class PonderAndJeiAssetsTest {
             }
         }
         assertNotNull(scenesPath, "Could not locate IronManPonderScenes.java walking up from " + cwd);
-        String source = Files.readString(scenesPath, StandardCharsets.UTF_8);
+        return scenesPath;
+    }
+
+    @Test
+    void ponderScenesJavaAndEnUsHeadersAndTextsMatch() throws IOException {
+        String source = Files.readString(scenesPath(), StandardCharsets.UTF_8);
 
         String langPath = "/assets/ironman/lang/en_us.json";
         JsonObject lang;
@@ -156,6 +236,7 @@ class PonderAndJeiAssetsTest {
         }
         assertEquals(EXPECTED_PONDER_SCENES.size(), matchedScenes, "Unexpected scene count in IronManPonderScenes.java");
 
+        assertEquals(EXPECTED_PONDER_SCENES.keySet(), Set.copyOf(sceneIds));
         Pattern textPattern = Pattern.compile("\\.text\\(\"([^\"]+)\"\\)");
         for (int i = 0; i < matchedScenes; i++) {
             String sceneId = sceneIds.get(i);
@@ -174,6 +255,8 @@ class PonderAndJeiAssetsTest {
             while (textMatcher.find()) {
                 textIdx++;
                 String javaText = textMatcher.group(1);
+                assertDoesNotThrow(() -> String.format(java.util.Locale.ROOT, javaText),
+                        "Ponder must be able to format the caption for " + sceneId);
                 String langKey = "ironman.ponder." + sceneId + ".text_" + textIdx;
                 assertTrue(lang.has(langKey), "Missing lang key " + langKey + " for IronManPonderScenes text");
                 assertEquals(

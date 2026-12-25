@@ -532,16 +532,19 @@ public final class CreateGoggleWorkstations {
 
             Phase phase = getPhase();
             if (phase == Phase.IDLE) {
-                tooltip.add(Component.literal("    ")
-                        .append(Component.translatable("tooltip.ironman.goggles.docked_pieces", countStoredPieces()))
-                        .withStyle(countStoredPieces() > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
-                Direction previewDir = resolveClientPreviewDir();
-                if (previewDir != null) {
+                var supply = previewSupply();
+                Direction previewDir = supply.bay();
+                if (previewDir == null) {
+                    tooltip.add(Component.literal("    ")
+                            .append(Component.translatable("tooltip.ironman.goggles.docked_pieces", supply.pieces()))
+                            .withStyle(supply.pieces() > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+                } else {
                     Component label = getStationSuitLabel(previewDir);
                     tooltip.add(Component.literal("    ")
                             .append(Component.translatable("tooltip.ironman.goggles.gantry_linked_bay",
                                     previewDir.getName().toUpperCase(Locale.ROOT),
-                                    label != null ? label : Component.translatable("message.ironman.gantry.empty_bay")))
+                                    label != null ? label : Component.translatable("message.ironman.gantry.empty_bay"),
+                                    supply.pieces()))
                             .withStyle(ChatFormatting.AQUA));
                 }
             } else {

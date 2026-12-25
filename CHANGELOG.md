@@ -2,6 +2,27 @@
 
 All notable changes to **Create: Stark Industries** (`ironman`) are documented in this file.
 
+## [1.1.0] - 2026-12-25
+
+### Added (Phases 7.2 & 7.3)
+
+- The Suit Gantry Platform now offers **Suit Gantry Status** (`ironman:gantry_status`) on Create Display Links. A powered board shows the selected supply, piece count, transfer stage, and power warnings.
+- Dedicated Ponder lessons for linking the Suit Remote (`suit_remote`), making Programmable Nanomaterial (`programmable_nanomaterial`), and operating the Suit Gantry Platform (`suit_gantry_platform`).
+- A [playback checklist](docs/PONDER_PLAYBACK.md) plus server GameTests (`SuitGantryTests`, `GantryDisplayChecks`, and `IronManMilestone8Tests`) covering linked bays, local priority, ownership, power policy, aborts, comparator output, narrow displays, recipe examples, reactor synthesis, and remote dispatch.
+
+### Changed (Phase 7.3)
+
+- Engineer's Goggles and Display Boards share the same idle supply selection (`previewSupply()`). Goggles now include the linked bay's armor count.
+
+### Fixed (Phases 7.1 & 7.2)
+
+- The Suit Gantry Platform now runs once per automatic visit. Staying on it after a swap or releasing sneak after removing armor no longer triggers another cycle or spends more FE. Clear the pad to rearm it, or send a fresh redstone pulse while idle.
+- The platform remembers its occupied state (`WaitingForPadExit`) across saves (migrating legacy `ExitCooldown`) and recognizes an exit while the arms retract. On shared pads, all eligible players must step off before the next automatic visit.
+- External automation can insert or extract pieces from the platform's own slots only while it is idle (checked dynamically even on cached capabilities). Adjacent Charging Stations retain their own automation rules.
+- The press Ponder scene now turns a Titanium Ingot into Titanium Armor Plating. Reactor synthesis shows the Mk I result before reusing it in the Mk II recipe.
+- Local docking and remote dispatch have separate instructions. The two assembly routes show each application and press in order.
+- Encased variants now use the obtainable Gold-Titanium Casing as their Ponder entry. Corrected shaft, saw, pump, and cooling layouts and captions that produced formatting errors.
+
 ## [Phase 3 (P3-Visuals) — Gantry Clamps, Showcase Pod, Holo-Table, Veronica Reticle & First-Person Legs] - 2026-12-06
 
 ### Added

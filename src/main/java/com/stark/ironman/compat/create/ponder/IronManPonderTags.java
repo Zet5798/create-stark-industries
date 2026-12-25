@@ -48,6 +48,12 @@ public final class IronManPonderTags {
                 .add(CreateCompat.STARK_PUMP_ITEM.get())
                 .add(CreateCompat.STARK_CRUSHING_WHEEL_ITEM.get())
                 .add(ModItems.ARC_REACTOR.get())
+                .add(ModItems.SUIT_REMOTE.get())
+                .add(ModBlocks.SUIT_GANTRY_PLATFORM.get())
+                .add(ModItems.ADVANCED_ARC_REACTOR.get())
+                .add(ModItems.REPULSOR_COMPONENT.get())
+                .add(ModItems.PROGRAMMABLE_NANOMATERIAL.get())
+                .add(ModItems.ARMOR_PLATING.get())
                 .add(ModItems.POWERED_CHESTPLATE.get());
 
         itemHelper.addToTag(AllCreatePonderTags.KINETIC_APPLIANCES)

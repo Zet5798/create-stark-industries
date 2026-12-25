@@ -48,9 +48,9 @@ Every Create recipe carries a `"neoforge:mod_loaded"` condition (`"create"`):
 
 ## 4. Ponder, Engineer's Goggles, Tony's Wrench, JEI & CGS Integration
 
-- **Ponder (`IronManPonderPlugin` & `IronManPonderScenes`):** 10 dedicated animated storyboards + `.nbt` schematics under the **Stark Engineering** tag (`kinetic_dynamo`, `charging_station`, `arc_reactor_station`, `suit_assembly_station`, `sequenced_assembly`, `armor_station`, `robotic_gantry`, `fluid_cooling`, `stark_processing`, `stark_automation_tools`) giving every workstation, armor tier, Mechanical Arm gantry, cooling loop, processing machine, and automation tool its own tailored Ponder scene with synced `en_us.json` localization.
+- **Ponder** has 13 lessons in Stark Industries Tech. Hold the Ponder key over the Suit Remote, Programmable Nanomaterial or Suit Gantry Platform for the new lessons. Use the Gold-Titanium Casing to find shaft, cogwheel and pipe instructions. See the [item and scene checklist](PONDER_PLAYBACK.md).
 - **Direct Kinetic Shaft Drive & Coolant Loops:** `ChargingStation`, `SuitAssemblyStation`, and `ArcReactorStation` accept direct rotational shafts coupled to their bottom or rear face (`CreateGoggleWorkstations`), while `ArcReactorStation` and `ChargingStation` expose `4,000 mB` water-coolant reservoirs (`Capabilities.FluidHandler.BLOCK`) for `2x` synthesis speed and `+50%` charging throughput.
-- **Mechanical Arm Targets & Display Links (`CreateArmInteractionPoints` & `CreateDisplaySources`):** Registered `ArmInteractionPointType` entries for `SuitAssemblyStation`, `ArcReactorStation`, and `ChargingStation`, registered 4 Create `DisplaySource` providers (`charging_status`, `energy_buffer`, `reactor_synthesis`, `suit_assembly_status`), and enabled Create Contraption movement via `BlockMovementChecks` (including `holo_table`).
+- **Mechanical Arm Targets & Display Links (`CreateArmInteractionPoints` & `CreateDisplaySources`):** Registered `ArmInteractionPointType` entries for `SuitAssemblyStation`, `ArcReactorStation`, and `ChargingStation`, registered 5 Create `DisplaySource` providers (`charging_status`, `energy_buffer`, `reactor_synthesis`, `suit_assembly_status`, `gantry_status`), and enabled Create Contraption movement via `BlockMovementChecks` (including `holo_table`).
 - **Engineer's Goggles (`CreateGoggleWorkstations`):** When Create is installed, all workstations and `holo_table` expose `IHaveGoggleInformation` telemetry (FE, output/t, kinetic shaft RPM, coolant level/boost, Showcase Pod status, docked suits, synthesis %, calibration, Holo-Table mode & radar contacts), and closed Stage 3+ helmets natively trigger `GogglesItem.isWearingGoggles`.
 - **Automated Suit Assembly:** `SuitAssemblyStation` supports rising-edge redstone triggers, Create Deployer (`FakePlayer`) interaction, and analog comparator signals (`0`/`3`/`7`/`15`) alongside `StationAutomationItemHandler`.
 - **Tony's Wrench Flex Parity (`TonysWrenchHelper` & `CreateTonysWrenchItem`):**
@@ -58,3 +58,22 @@ Every Create recipe carries a `"neoforge:mod_loaded"` condition (`"create"`):
   - `CreateTonysWrenchItem` extends Create's `WrenchItem`, and `TonysWrenchHelper` explicitly skips `IWrenchable` blocks (`kinetic_dynamo`, `stark_*` machines, and `gold_titanium_encased_*` blocks) so Create handles their kinetic wrench actions cleanly.
 - **JEI (`IronManJeiPlugin`):** Registers 4 categories (`suit_assembly`, `armor_upgrades`, `reactor_upgrades`, `arc_reactor_station`), screen click areas, catalyst blocks, slot-filtered module previews, and detailed Usage/Recipe info pages.
 - **Create: Gunsmithing (`CgsAmmoHelper`):** Soft-depends on `cgs`. Configurable via `IronManConfig.cgsAmmoMode` (`REQUIRE_WHEN_LOADED`, `PREFER_WITH_FE_FALLBACK`, or `FE_ONLY`); when using physical rounds, verifies sufficient suit FE (`peekGatlingRound` / `peekRocket`) before consuming `cgs:round_gatling`, `cgs:round_gatling_piercing`, `cgs:rocket_small`, and `cgs:rocket`.
+
+## Suit Gantry Status
+
+1. Power a Create Display Board with rotation. Five blocks across and one high gives both rows enough space for every stage.
+2. Hold a Display Link, right-click the board, then place the link on a free side of the Suit Gantry Platform.
+3. Open the link, confirm **Suit Gantry Status** (`ironman:gantry_status`) and choose the first free row. Leave the next row free for details. Keep redstone power off the link for live updates.
+
+| First row | Meaning |
+| --- | --- |
+| Ready - Local 1/4 | Even a partial local set takes priority over linked bays. |
+| Ready - East 4/4 | The pad is empty and the selected charging station supplies four pieces. |
+| Equipping - Chest | The current transfer is fitting the chestplate. Stripping shows the return sequence. Both show retraction, including after an abort. |
+| Slow backup | Stored FE is below the cost and backup is enabled. During a slow transfer, this moves to the second row. |
+| Needs power | Supply is available but backup is disabled. |
+| Empty | No armor is available locally or in a loaded, accessible station. |
+
+The link reads the server every five ticks. The second row normally shows stored FE. When idle with insufficient FE, it shows the supply and count instead. Power is charged at the start of a transfer. Narrow displays shorten labels, for example `E4/4` for East, `+Ret` for equip retraction and `-Ret` for return retraction.
+
+The board uses the pad owner's access. An unclaimed pad lists only public bays. It shows no owner names, equipment names or remote links. Removing a bay makes the next refresh check the other loaded bays. The display never loads a neighboring chunk, moves armor or spends FE. Comparator output stays at the local piece count when idle and 15 during transfers.
